@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="118" height="40" viewBox="0 0 118 40" role="img" aria-label="GitHub"><title>GitHub</title><defs></defs><style>
+.d{font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900}
+.h{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800}
+.s{font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#F5F2EA}
+.ring{transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.4);opacity:0}}
+@keyframes drift{50%{transform:translate(34px,-24px)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style><rect x=".5" y=".5" width="117" height="39" rx="20" fill="#F4F4F5" stroke="#E1E1E6"/><circle cx="22" cy="20" r="4" fill="#F5F2EA"/><text x="36" y="25" class="s t" font-size="14" font-weight="700">GitHub</text></svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="392" height="214" viewBox="0 0 392 214" role="img" aria-label="Signify: Continuous sign language recognition: video landmarks to grammatical English, with text-to-speech output. Stack: Python · OpenCV · MediaPipe · CNN + LSTM"><title>Signify: Continuous sign language recognition: video landmarks to grammatical English, with text-to-speech output. Stack: Python · OpenCV · MediaPipe · CNN + LSTM</title><defs></defs><style>
+.d{font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900}
+.h{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800}
+.s{font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.t{fill:#F3F1EC}.mu{fill:#9A9AA6}.ac{fill:#F5F2EA}
+.ring{transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.4);opacity:0}}
+@keyframes drift{50%{transform:translate(34px,-24px)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style><rect x=".5" y=".5" width="391" height="213" rx="20" fill="#17171C" stroke="#2B2B33"/>
+<circle cx="35" cy="37" r="4" fill="#F5F2EA"/>
+<text x="46" y="41" class="m mu" font-size="12">Extended</text>
+<text x="364" y="41" text-anchor="end" class="m mu" font-size="12">GitHub</text>
+<path d="M368 38 l6 -6 m-5 0 h5 v5" fill="none" stroke="#9A9AA6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,2)"/>
+<text x="28" y="80" class="h t" font-size="27">Signify</text>
+<text x="28" y="108" class="s t" font-size="14">Continuous sign language recognition: video</text><text x="28" y="129" class="s t" font-size="14">landmarks to grammatical English, with text-</text><text x="28" y="150" class="s t" font-size="14">to-speech output.</text><text x="28" y="176" class="m ac" font-size="12">Python · OpenCV · MediaPipe · CNN + LSTM</text></svg>
