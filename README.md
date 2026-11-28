@@ -22,7 +22,7 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.svg"><img src="assets/light/stack.svg" alt="Tools: Python, JavaScript, React, Next.js, FastAPI, Streamlit, Tkinter, PostgreSQL, SQLite, Neo4j, Temporal, Machine Learning, ANN, BiLSTM, CNN + LSTM, OpenCV, MediaPipe, spaCy, LightGBM, TinyML, ESP32, WiFi CSI, n8n, Claude API" width="900"></picture></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s-public.svg"><img src="assets/light/s-public.svg" alt="Building in public" width="900"></picture></p>
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nimaai2007/Nimaai2007/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/Nimaai2007/Nimaai2007/output/snake-light.svg" alt="Contribution graph being eaten by an orange snake" width="900"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nimaai2007/Nimaai2007/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/Nimaai2007/Nimaai2007/output/snake-light.svg" alt="Contribution graph being eaten by a snake" width="900"></picture></p>
 
 <p align="center"><a href="https://ritwiknimaai.vercel.app/#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/cta.svg"><img src="assets/light/cta.svg" alt="You’ve got an idea. I’ve got the code. Say hello" width="900"></picture></a></p>
 

@@ -3,7 +3,7 @@
 .h{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800}
 .s{font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif}
 .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
-.t{fill:#F3F1EC}.mu{fill:#9A9AA6}.ac{fill:#FF6A1A}
+.t{fill:#F3F1EC}.mu{fill:#9A9AA6}.ac{fill:#F5F2EA}
 .ring{transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinr{to{transform:rotate(-360deg)}}
@@ -12,5 +12,5 @@
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style><rect x=".5" y=".5" width="257" height="149" rx="18" fill="#17171C" stroke="#2B2B33"/>
-<rect x="22" y="24" width="30" height="4" rx="2" fill="#FF6A1A"/>
+<rect x="22" y="24" width="30" height="4" rx="2" fill="#F5F2EA"/>
 <text x="22" y="66" class="h t" font-size="19">Research &amp; reports</text><text x="22" y="90" class="s mu" font-size="13.5">IEEE-style technical writing</text><text x="22" y="110" class="s mu" font-size="13.5">and SPC quality-control</text><text x="22" y="130" class="s mu" font-size="13.5">analysis.</text></svg>

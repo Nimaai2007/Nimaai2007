@@ -3,7 +3,7 @@
 .h{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800}
 .s{font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif}
 .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
-.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#E8530A}
+.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#F5F2EA}
 .ring{transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinr{to{transform:rotate(-360deg)}}
@@ -12,7 +12,7 @@
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style><rect x=".5" y=".5" width="391" height="213" rx="20" fill="#F4F4F5" stroke="#E1E1E6"/>
-<circle cx="35" cy="37" r="4" fill="#E8530A"/>
+<circle cx="35" cy="37" r="4" fill="#F5F2EA"/>
 <text x="46" y="41" class="m mu" font-size="12">Selected</text>
 <text x="364" y="41" text-anchor="end" class="m mu" font-size="12">GitHub</text>
 <path d="M368 38 l6 -6 m-5 0 h5 v5" fill="none" stroke="#5E5E69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,2)"/>

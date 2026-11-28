@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="You’ve got an idea. I’ve got the code. Say hello"><title>You’ve got an idea. I’ve got the code. Say hello</title><defs><radialGradient id="g1"><stop offset="0" stop-color="#E8530A" stop-opacity=".28"/><stop offset="1" stop-color="#E8530A" stop-opacity="0"/></radialGradient></defs><style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="You’ve got an idea. I’ve got the code. Say hello"><title>You’ve got an idea. I’ve got the code. Say hello</title><defs><radialGradient id="g1"><stop offset="0" stop-color="#F5F2EA" stop-opacity=".28"/><stop offset="1" stop-color="#F5F2EA" stop-opacity="0"/></radialGradient></defs><style>
 .d{font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900}
 .h{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800}
 .s{font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif}
 .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
-.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#E8530A}
+.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#F5F2EA}
 .ring{transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinr{to{transform:rotate(-360deg)}}
@@ -14,8 +14,8 @@
 </style><rect x=".5" y=".5" width="899" height="219" rx="24" fill="#F4F4F5" stroke="#E1E1E6"/>
 <circle cx="820" cy="30" r="190" fill="url(#g1)" style="animation:drift 14s ease-in-out infinite"/>
 <text x="44" y="98" class="d t" font-size="44">You’ve got an idea.</text>
-<text x="44" y="150" class="d" font-size="44" fill="none" stroke="#E8530A" stroke-width="2" stroke-linejoin="round">I’ve got the code.</text>
+<text x="44" y="150" class="d" font-size="44" fill="none" stroke="#F5F2EA" stroke-width="2" stroke-linejoin="round">I’ve got the code.</text>
 <g transform="translate(640,120)">
-<rect width="216" height="56" rx="28" fill="#E8530A"/>
-<rect width="216" height="56" rx="28" fill="none" stroke="#E8530A" stroke-width="2" class="ring" style="animation:ping 2.4s ease-out infinite"/>
-<text x="108" y="35" text-anchor="middle" class="h" font-size="18" fill="#FFFFFF">Say hello</text></g></svg>
+<rect width="216" height="56" rx="28" fill="#F5F2EA"/>
+<rect width="216" height="56" rx="28" fill="none" stroke="#F5F2EA" stroke-width="2" class="ring" style="animation:ping 2.4s ease-out infinite"/>
+<text x="108" y="35" text-anchor="middle" class="h" font-size="18" fill="#15151A">Say hello</text></g></svg>

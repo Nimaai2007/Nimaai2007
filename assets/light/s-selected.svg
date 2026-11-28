@@ -3,7 +3,7 @@
 .h{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800}
 .s{font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif}
 .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
-.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#E8530A}
+.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#F5F2EA}
 .ring{transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinr{to{transform:rotate(-360deg)}}
@@ -14,4 +14,4 @@
 </style><text x="0" y="36" class="h t" font-size="28">Selected work</text>
 <text x="900" y="34" text-anchor="end" class="m mu" font-size="12.5">2 projects</text>
 <line x1="0" y1="52" x2="900" y2="52" stroke="#E1E1E6" stroke-width="1.5"/>
-<rect x="0" y="50" width="64" height="4" rx="2" fill="#E8530A"/></svg>
+<rect x="0" y="50" width="64" height="4" rx="2" fill="#F5F2EA"/></svg>

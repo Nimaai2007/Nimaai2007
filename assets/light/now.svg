@@ -3,7 +3,7 @@
 .h{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800}
 .s{font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif}
 .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
-.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#E8530A}
+.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#F5F2EA}
 .ring{transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinr{to{transform:rotate(-360deg)}}
@@ -12,7 +12,7 @@
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style><rect x=".5" y=".5" width="899" height="91" rx="18" fill="#F4F4F5" stroke="#E1E1E6"/>
-<circle cx="38" cy="46" r="6" fill="#E8530A"/>
-<circle cx="38" cy="46" r="6" fill="#E8530A" class="ring" style="animation:ping 2.2s ease-out infinite"/>
+<circle cx="38" cy="46" r="6" fill="#F5F2EA"/>
+<circle cx="38" cy="46" r="6" fill="#F5F2EA" class="ring" style="animation:ping 2.2s ease-out infinite"/>
 <text x="64" y="42" class="s t" font-size="16" font-weight="600">Now: fine-tuning an LLM to summarize documents and extract information from a Neo4j graph.</text>
 <text x="64" y="66" class="s mu" font-size="14.5">Open to remote or on-site AI/ML internships across India.</text></svg>
