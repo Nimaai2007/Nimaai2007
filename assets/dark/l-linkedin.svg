@@ -11,4 +11,12 @@
 @keyframes drift{50%{transform:translate(34px,-24px)}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
-</style><rect x=".5" y=".5" width="127" height="39" rx="20" fill="#17171C" stroke="#2B2B33"/><circle cx="22" cy="20" r="4" fill="#F5F2EA"/><text x="36" y="25" class="s t" font-size="14" font-weight="700">LinkedIn</text></svg>
+
+.dance,.wig,.bob{transform-box:fill-box;transform-origin:50% 80%}
+.dance{animation:dance 2.2s cubic-bezier(.34,1.56,.64,1) infinite}
+.wig{animation:wig 1.8s ease-in-out infinite}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-8px) rotate(-9deg)}36%{transform:translateY(0) rotate(7deg)}54%{transform:translateY(-4px) rotate(-4deg)}72%{transform:translateY(0) rotate(0)}}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+</style><rect x=".5" y=".5" width="127" height="39" rx="20" fill="#17171C" stroke="#2B2B33"/><g class="dance"><path transform="translate(14,11) scale(0.750)" d="M12 4a4 4 0 1 0 .1 0z M4 21c0-5 4-8 8-8s8 3 8 8" fill="none" stroke="#E4B36D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="40" y="25" class="s t" font-size="14" font-weight="700">LinkedIn</text></svg>

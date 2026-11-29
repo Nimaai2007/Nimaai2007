@@ -19,6 +19,9 @@ from pathlib import Path
 from string import Template
 from xml.sax.saxutils import escape
 
+from art import (CRAYONS, DANCE_CSS, DOODLES, GLYPHS, LOGOS, SCRIBBLE_CSS,
+                 contrast, crayon, doodle, readable, squiggle, stroke)
+
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
@@ -50,54 +53,46 @@ LINKS = [
     ("Email", "mailto:ritwiknimaai@gmail.com", 108),
 ]
 
-# (title, description, stack, url, group)
+# (title, short description, stack, url, group)
 PROJECTS = [
-    ("TRACE", "Compliance platform that retrieves documents, detects conflicts and regulatory gaps, and cites its evidence.",
-     "Next.js 15 \u00b7 FastAPI \u00b7 Neo4j \u00b7 PostgreSQL", "https://github.com/hayk015/TRACE", "Selected"),
-    ("AERIS", "Emergency-route prototype using A* routing, D* Lite replanning and safe-stop selection on a local road network.",
-     "Python \u00b7 A* \u00b7 D* Lite \u00b7 FastAPI \u00b7 Leaflet", f"https://github.com/{USER}/AERIS", "Selected"),
-    ("Event Scrapper", "Pipeline that scrapes college fests and hackathons, cleans listings with an LLM, dedupes, geocodes and serves them via API.",
-     "Python \u00b7 FastAPI \u00b7 Temporal \u00b7 PostgreSQL \u00b7 Gemini", f"https://github.com/{USER}/Event_Scapper", "Extended"),
-    ("Signify", "Continuous sign language recognition: video landmarks to grammatical English, with text-to-speech output.",
-     "Python \u00b7 OpenCV \u00b7 MediaPipe \u00b7 CNN + LSTM", f"https://github.com/{USER}/Signify", "Extended"),
-    ("Job Trend Analyzer", "Offline resume intelligence that extracts skills, matches local jobs and explains skill gaps and match scores.",
-     "Python \u00b7 FastAPI \u00b7 spaCy \u00b7 TF-IDF \u00b7 LightGBM", f"https://github.com/{USER}/Resume-Job-analyzer-ML-model", "Extended"),
-    ("Portfolio", "Personal portfolio with scroll-driven motion, showcasing engineering projects and an AI/ML focus.",
-     "HTML5 \u00b7 CSS3 \u00b7 JavaScript \u00b7 Vercel", f"https://github.com/{USER}/Ritwiknimaai", "Extended"),
+    ("TRACE", "Compliance platform that finds conflicts and gaps, and cites its evidence.",
+     "Next.js \u00b7 FastAPI \u00b7 Neo4j", "https://github.com/hayk015/TRACE", "Selected"),
+    ("AERIS", "Emergency routing prototype with A*, D* Lite replanning and safe stops.",
+     "Python \u00b7 FastAPI \u00b7 Leaflet", f"https://github.com/{USER}/AERIS", "Selected"),
+    ("Event Scrapper", "Scrapes fests and hackathons, cleans them with an LLM, serves an API.",
+     "Python \u00b7 Temporal \u00b7 Gemini", f"https://github.com/{USER}/Event_Scapper", "Extended"),
+    ("Signify", "Sign language video to grammatical English, with speech output.",
+     "OpenCV \u00b7 MediaPipe \u00b7 CNN + LSTM", f"https://github.com/{USER}/Signify", "Extended"),
+    ("Job Trend Analyzer", "Offline resume skill extraction, job matching and gap scores.",
+     "spaCy \u00b7 TF-IDF \u00b7 LightGBM", f"https://github.com/{USER}/Resume-Job-analyzer-ML-model", "Extended"),
+    ("Portfolio", "Personal site with scroll-driven motion and an AI/ML focus.",
+     "HTML5 \u00b7 CSS3 \u00b7 JavaScript", f"https://github.com/{USER}/Ritwiknimaai", "Extended"),
 ]
 
-SERVICES = [
-    ("ML & deep learning", "ANNs, CNN + LSTM and BiLSTM models, from data prep to a working demo."),
-    ("Full-stack apps", "React and Next.js frontends with FastAPI backends and Streamlit dashboards."),
-    ("LLM & graph reasoning", "Retrieval, Neo4j graphs and evidence-backed answers with citations."),
-    ("IoT & edge ML", "ESP32 sensing, WiFi CSI and TinyML for devices that think locally."),
-    ("Automation & agents", "n8n workflows, Claude API and Temporal pipelines that run unattended."),
-    ("Research & reports", "IEEE-style technical writing and SPC quality-control analysis."),
+# "Tools I work with": (group, [(label, icon)]). An icon is a key in
+# tools/icons.json (brand logo) or in art.GLYPHS (line drawing).
+TOOL_GROUPS = [
+    ("Languages & Web", [("Python", "python"), ("JavaScript", "javascript"), ("HTML5", "html5"), ("CSS3", "css")]),
+    ("Frontend & Backend", [("React", "react"), ("Next.js", "nextdotjs"), ("FastAPI", "fastapi"),
+                            ("Streamlit", "streamlit"), ("Tkinter", "window")]),
+    ("AI, ML & Vision", [("OpenCV", "opencv"), ("MediaPipe", "mediapipe"), ("spaCy", "spacy"),
+                         ("LightGBM", "tree"), ("ANN", "network"), ("BiLSTM", "loop"),
+                         ("CNN + LSTM", "layers"), ("TinyML", "chip")]),
+    ("Data, Hardware & Automation", [("PostgreSQL", "postgresql"), ("SQLite", "sqlite"), ("Neo4j", "neo4j"),
+                                     ("Temporal", "temporal"), ("ESP32", "espressif"), ("WiFi CSI", "wifi"),
+                                     ("n8n", "n8n"), ("Claude API", "claude")]),
 ]
-
-RULES = [
-    ("001", "Code like someone will maintain it."),
-    ("002", "Design matters as much as logic."),
-    ("003", "If it breaks in production, fix it tonight."),
-    ("004", "Learn something new every sprint."),
-]
-
-SKILLS = [("Python & Machine Learning", 90), ("React & JavaScript", 78), ("FastAPI & Backend", 82)]
-
-STACK_ROW_1 = ["Python", "JavaScript", "React", "Next.js", "FastAPI", "Streamlit", "Tkinter",
-               "PostgreSQL", "SQLite", "Neo4j", "Temporal"]
-STACK_ROW_2 = ["Machine Learning", "ANN", "BiLSTM", "CNN + LSTM", "OpenCV", "MediaPipe", "spaCy",
-               "LightGBM", "TinyML", "ESP32", "WiFi CSI", "n8n", "Claude API"]
 
 CTA_1, CTA_2, CTA_BUTTON = "You\u2019ve got an idea.", "I\u2019ve got the code.", "Say hello"
 FOOTER = "\u00a9 2026 Ritwik Nimaai \u00b7 CIT Coimbatore \u00b7 AI & ML"
 
-# Colours. Change `accent` / `on_accent` and rebuild to retheme everything.
+# Colours, from the portfolio stylesheet: ink #0A0A0A, cream #F0EBE0, gold #E4B36D.
+# `mark` is the gold used for data (darker on light so it stays readable).
 THEMES = {
     "dark": dict(bg="#0E0E11", card="#17171C", line="#2B2B33", text="#F3F1EC", muted="#9A9AA6",
-                 accent="#F5F2EA", on_accent="#0E0E11"),
+                 accent="#F5F2EA", on_accent="#0E0E11", gold="#E4B36D", mark="#E4B36D", glow="#F5F2EA"),
     "light": dict(bg="#FFFFFF", card="#F4F4F5", line="#E1E1E6", text="#15151A", muted="#5E5E69",
-                  accent="#F5F2EA", on_accent="#15151A"),
+                  accent="#0A0A0A", on_accent="#F0EBE0", gold="#E4B36D", mark="#9A6A1F", glow="#E4B36D"),
 }
 # =============================== /CONFIG ==============================
 
@@ -196,33 +191,62 @@ def hero(t, photo):
         x, y = cx + 128 * math.cos(a), cy + 128 * math.sin(a)
         cw = len(label) * 8 + 24
         chips += (f'<g transform="translate({x:.1f},{y:.1f})"><g class="ring" style="animation:spinr 32s linear infinite">'
-                  f'<rect x="{-cw / 2}" y="-13" width="{cw}" height="26" rx="13" fill="{t["card"]}" fill-opacity=".62" stroke="{t["accent"]}" stroke-opacity=".82" stroke-width="1.5"/>'
+                  f'<rect x="{-cw / 2}" y="-13" width="{cw}" height="26" rx="13" fill="{t["card"]}" fill-opacity=".62" stroke="{t["accent"]}" stroke-opacity=".45" stroke-width="1.5"/>'
+                  f'<rect x="{-cw / 2}" y="-13" width="{cw}" height="26" rx="13" pathLength="100" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-dasharray="20 30" style="animation:runp 3s linear {i * -.6:.1f}s infinite"/>'
                   f'<text x="0" y="4.5" text-anchor="middle" class="s t" font-size="12.5" font-weight="700" opacity=".82">{esc(label)}</text></g></g>')
     marquee = "".join(
         f'<text x="{x}" y="424" textLength="900" lengthAdjust="spacing" xml:space="preserve" class="d" '
         f'font-size="19" fill="{t["on_accent"]}">{esc(MARQUEE)}</text>' for x in (0, 900))
-    css = "@keyframes slide{to{transform:translateX(-900px)}}"
+    # moving lines, all in the accent colour. Each dash pattern repeats exactly over its keyframe.
+    css = ("@keyframes slide{to{transform:translateX(-900px)}}"
+           "@keyframes run{to{stroke-dashoffset:-200}}"
+           "@keyframes runp{to{stroke-dashoffset:-100}}"
+           "@keyframes stripes{to{transform:translateX(64px)}}"
+           "@keyframes halo{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.24);opacity:0}}"
+           "@keyframes blink{50%{opacity:0}}")
+    flow = "".join(
+        f'<path d="{d}" fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linecap="round" '
+        f'stroke-opacity=".28" stroke-dasharray="130 70" style="animation:run {sec}s linear infinite {way}"/>'
+        for d, sec, way in (
+            ("M-20 112C170 40 330 170 520 96S800 20 930 96", 5, "normal"),
+            ("M-20 342C190 420 370 300 560 356S800 396 930 300", 7, "reverse"),
+            ("M470 -20C560 90 500 250 610 410", 6, "normal")))
+    stripes = "".join(f'<path d="M{x} 180l50 -90" stroke="{t["bg"]}" stroke-width="3.5" stroke-opacity=".3"/>'
+                      for x in range(-86, 480, 32))
+    top_name = (f'x="42" y="172" textLength="430" lengthAdjust="spacingAndGlyphs" class="d" font-size="92"')
+    low_name = (f'x="42" y="260" textLength="430" lengthAdjust="spacingAndGlyphs" class="d" font-size="92" '
+                f'fill="none" stroke="{t["accent"]}" stroke-linejoin="round" stroke-linecap="round"')
     defs = (f'<clipPath id="hc"><rect width="{W}" height="{H}" rx="24"/></clipPath>'
-            f'<radialGradient id="g1"><stop offset="0" stop-color="{t["accent"]}" stop-opacity=".30"/>'
-            f'<stop offset="1" stop-color="{t["accent"]}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="g1"><stop offset="0" stop-color="{t["glow"]}" stop-opacity=".30"/>'
+            f'<stop offset="1" stop-color="{t["glow"]}" stop-opacity="0"/></radialGradient>'
             f'<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">'
-            f'<circle cx="2" cy="2" r="1.2" fill="{t["line"]}"/></pattern>')
+            f'<circle cx="2" cy="2" r="1.2" fill="{t["line"]}"/></pattern>'
+            f'<clipPath id="nc"><text {top_name}>{esc(NAME_TOP)}</text></clipPath>')
     inner = f'''<g clip-path="url(#hc)">
 <rect width="{W}" height="{H}" fill="{t["bg"]}"/>
 <rect width="{W}" height="{H}" fill="url(#dots)" opacity=".7"/>
 <circle cx="760" cy="120" r="250" fill="url(#g1)" style="animation:drift 14s ease-in-out infinite"/>
 <circle cx="90" cy="430" r="170" fill="url(#g1)" opacity=".6" style="animation:drift 18s ease-in-out infinite reverse"/>
+{flow}
 <rect x="44" y="40" width="262" height="36" rx="18" fill="{t["card"]}" stroke="{t["line"]}"/>
+<rect x="44" y="40" width="262" height="36" rx="18" pathLength="100" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-dasharray="18 32" style="animation:runp 4s linear infinite"/>
 <circle cx="66" cy="58" r="5" fill="{t["accent"]}"/>
 <circle cx="66" cy="58" r="5" fill="{t["accent"]}" class="ring" style="animation:ping 2.2s ease-out infinite"/>
 <text x="82" y="63" class="s t" font-size="14" font-weight="600">{esc(STATUS)}</text>
-<text x="42" y="172" textLength="430" lengthAdjust="spacingAndGlyphs" class="d t" font-size="92">{esc(NAME_TOP)}</text>
-<text x="42" y="260" textLength="430" lengthAdjust="spacingAndGlyphs" class="d" font-size="92" fill="none" stroke="{t["accent"]}" stroke-width="2.5" stroke-linejoin="round">{esc(NAME_BOTTOM)}</text>
+<text {top_name} transform="translate(6,6)" style="fill:none" stroke="{t["accent"]}" stroke-opacity=".65" stroke-width="1.6" stroke-dasharray="34 16" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="-200" dur="5s" repeatCount="indefinite"/>{esc(NAME_TOP)}</text>
+<text {top_name} style="fill:{t["text"]}">{esc(NAME_TOP)}</text>
+<g clip-path="url(#nc)"><g style="animation:stripes 1.6s linear infinite">{stripes}</g></g>
+<text {low_name} stroke-width="2" stroke-opacity=".4">{esc(NAME_BOTTOM)}</text>
+<text {low_name} stroke-width="3.2" stroke-dasharray="120 80" style="animation:run 3.2s linear infinite">{esc(NAME_BOTTOM)}</text>
+<path d="M44 275H472" stroke="{t["accent"]}" stroke-width="3" stroke-linecap="round" stroke-dasharray="60 14 6 20" style="animation:run 4s linear infinite"/>
 <text x="44" y="302" class="s t" font-size="18" font-weight="600">{esc(ROLE)}</text>
 <text x="44" y="327" class="s mu" font-size="15">{esc(SCHOOL)}</text>
-<text x="44" y="362" class="s t" font-size="16">{esc(TAGLINE)}</text>
-<circle cx="{cx}" cy="{cy}" r="124" fill="none" stroke="{t["line"]}" stroke-width="1.5" stroke-dasharray="3 9" stroke-linecap="round" class="ring" style="animation:spin 60s linear infinite"/>
-<circle cx="{cx}" cy="{cy}" r="{r + 5}" fill="none" stroke="{t["accent"]}" stroke-width="3"/>
+<text x="44" y="362" textLength="296" class="s t" font-size="16">{esc(TAGLINE)}</text>
+<rect x="346" y="348" width="9" height="17" fill="{t["accent"]}" style="animation:blink 1s step-end infinite"/>
+<circle cx="{cx}" cy="{cy}" r="124" fill="none" stroke="{t["accent"]}" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="3 9" stroke-linecap="round" class="ring" style="animation:spin 20s linear infinite"/>
+<circle cx="{cx}" cy="{cy}" r="{r + 5}" fill="none" stroke="{t["accent"]}" stroke-width="2" class="ring" style="animation:halo 2.8s ease-out infinite"/>
+<circle cx="{cx}" cy="{cy}" r="{r + 5}" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-opacity=".45"/>
+<circle cx="{cx}" cy="{cy}" r="{r + 5}" pathLength="100" fill="none" stroke="{t["accent"]}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="22 28" style="animation:runp 3.6s linear infinite"/>
 {face}
 <g class="ring" style="transform-origin:{cx}px {cy}px;transform-box:view-box;animation:spin 32s linear infinite">{chips}</g>
 <rect y="392" width="{W}" height="48" fill="{t["accent"]}"/>
@@ -233,10 +257,11 @@ def hero(t, photo):
 
 
 def pill(label, w, t):
+    glyph = {"Website": "globe", "GitHub": "code", "LinkedIn": "person", "Email": "mail"}.get(label, "star")
     inner = (f'<rect x=".5" y=".5" width="{w - 1}" height="39" rx="20" fill="{t["card"]}" stroke="{t["line"]}"/>'
-             f'<circle cx="22" cy="20" r="4" fill="{t["accent"]}"/>'
-             f'<text x="36" y="25" class="s t" font-size="14" font-weight="700">{esc(label)}</text>')
-    return svg(w, 40, inner, t, label)
+             f'<g class="dance">{stroke(GLYPHS[glyph], t["mark"], 14, 11, 18)}</g>'
+             f'<text x="40" y="25" class="s t" font-size="14" font-weight="700">{esc(label)}</text>')
+    return svg(w, 40, inner, t, label, DANCE_CSS)
 
 
 def now(t):
@@ -252,87 +277,77 @@ def section(title, meta, t):
     inner = f'''<text x="0" y="36" class="h t" font-size="28">{esc(title)}</text>
 <text x="900" y="34" text-anchor="end" class="m mu" font-size="12.5">{esc(meta)}</text>
 <line x1="0" y1="52" x2="900" y2="52" stroke="{t["line"]}" stroke-width="1.5"/>
-<rect x="0" y="50" width="64" height="4" rx="2" fill="{t["accent"]}"/>'''
-    return svg(900, 62, inner, t, title)
+<rect x="0" y="50" width="64" height="4" rx="2" fill="{t["accent"]}"/>
+{crayon(CRAYONS[len(title) % len(CRAYONS)], len(title) * 16 + 28, 26, .85, 30)}'''
+    return svg(900, 62, inner, t, title, DANCE_CSS)
 
 
 def project(p, t):
-    title, desc, stack, _url, group = p
-    W, H = 392, 214
-    d = "".join(f'<text x="28" y="{108 + i * 21}" class="s t" font-size="14">{esc(l)}</text>'
-                for i, l in enumerate(wrap(desc, 44, 3)))
-    s = "".join(f'<text x="28" y="{176 + i * 17}" class="m ac" font-size="12">{esc(l)}</text>'
-                for i, l in enumerate(wrap(stack, 42, 2)))
-    inner = f'''<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="20" fill="{t["card"]}" stroke="{t["line"]}"/>
-<circle cx="35" cy="37" r="4" fill="{t["accent"]}"/>
-<text x="46" y="41" class="m mu" font-size="12">{group}</text>
-<text x="{W - 28}" y="41" text-anchor="end" class="m mu" font-size="12">GitHub</text>
-<path d="M{W - 24} 38 l6 -6 m-5 0 h5 v5" fill="none" stroke="{t["muted"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,2)"/>
-<text x="28" y="80" class="h t" font-size="27">{esc(title)}</text>
-{d}{s}'''
-    return svg(W, H, inner, t, f"{title}: {desc} Stack: {stack}")
+    title, desc, stack_text, _url, _group = p
+    W, H = 392, 132
+    i = [x[0] for x in PROJECTS].index(title)
+    color = CRAYONS[i % len(CRAYONS)]
+    icon = readable(color, t["card"], t["text"])
+    d = "".join(f'<text x="88" y="{65 + n * 18}" class="s t" font-size="12.5">{esc(l)}</text>'
+                for n, l in enumerate(wrap(desc, 40, 2)))
+    inner = f'''<g clip-path="url(#cc)">
+<rect width="{W}" height="{H}" fill="{t["card"]}"/>
+<rect class="sheen" x="-130" y="-20" width="90" height="{H + 40}" fill="url(#sh)" style="animation-delay:{i * .55:.2f}s"/>
+</g>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>
+<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="17.5" pathLength="100" fill="none" stroke="{color}" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 34" style="animation:run 7s linear infinite"/>
+<circle cx="44" cy="62" r="29" fill="{color}" fill-opacity=".14" class="ring" style="animation:pulse 2.6s ease-in-out {i * .3:.2f}s infinite"/>
+<g class="dance" style="animation-delay:{i * -.35:.2f}s">{doodle(DOODLES.get(title, GLYPHS["star"]), icon, 24, 42, 40)}</g>
+<text x="88" y="38" class="h t" font-size="20">{esc(title)}</text>
+{d}
+<text x="88" y="109" class="m mu" font-size="11">{esc(stack_text)}</text>
+{squiggle(color, 24, 109, 40, i * .4)}
+{crayon(color, W - 30, 30, .8, 28, i * -.4)}'''
+    css = (DANCE_CSS + SCRIBBLE_CSS +
+           ".sheen{animation:sheen 5.5s ease-in-out infinite}"
+           "@keyframes sheen{0%{transform:translateX(0) skewX(-14deg)}55%,100%{transform:translateX(640px) skewX(-14deg)}}"
+           "@keyframes run{to{stroke-dashoffset:-100}}"
+           "@keyframes pulse{50%{transform:scale(1.16)}}")
+    defs = (f'<clipPath id="cc"><rect width="{W}" height="{H}" rx="19"/></clipPath>'
+            f'<linearGradient id="sh"><stop offset="0" stop-color="{color}" stop-opacity="0"/>'
+            f'<stop offset=".5" stop-color="{color}" stop-opacity=".16"/>'
+            f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient>')
+    return svg(W, H, inner, t, f"{title}: {desc} Stack: {stack_text}", css, defs)
 
 
-def service(sv, t):
-    title, desc = sv
-    W, H = 258, 150
-    d = "".join(f'<text x="22" y="{90 + i * 20}" class="s mu" font-size="13.5">{esc(l)}</text>'
-                for i, l in enumerate(wrap(desc, 30, 3)))
-    inner = f'''<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="{t["card"]}" stroke="{t["line"]}"/>
-<rect x="22" y="24" width="30" height="4" rx="2" fill="{t["accent"]}"/>
-<text x="22" y="66" class="h t" font-size="19">{esc(title)}</text>{d}'''
-    return svg(W, H, inner, t, f"{title}: {desc}")
-
-
-def rules(t):
-    cells = ""
-    for i, (num, text) in enumerate(RULES):
-        y = 52 + i * 44
-        if i:
-            cells += f'<line x1="32" y1="{y - 28}" x2="868" y2="{y - 28}" stroke="{t["line"]}"/>'
-        cells += (f'<text x="32" y="{y}" class="m ac" font-size="14" font-weight="700">{num}</text>'
-                  f'<text x="92" y="{y + 1}" class="h t" font-size="21">{esc(text)}</text>')
-    inner = (f'<rect x=".5" y=".5" width="899" height="203" rx="20" fill="{t["card"]}" stroke="{t["line"]}"/>{cells}')
-    return svg(900, 204, inner, t, "My code of conduct: " + " ".join(r[1] for r in RULES))
-
-
-def skills(t):
-    rows = ""
-    for i, (label, pct) in enumerate(SKILLS):
-        y = 12 + i * 56
-        rows += (f'<text x="0" y="{y + 16}" class="h t" font-size="17">{esc(label)}</text>'
-                 f'<text x="900" y="{y + 16}" text-anchor="end" class="m ac" font-size="15" font-weight="700">{pct}%</text>'
-                 f'<rect x="0" y="{y + 28}" width="900" height="8" rx="4" fill="{t["line"]}"/>'
-                 f'<rect x="0" y="{y + 28}" width="{pct * 9}" height="8" rx="4" fill="{t["accent"]}" class="ring" '
-                 f'style="transform-origin:0 center;animation:grow 1.6s cubic-bezier(.2,.7,.2,1) {i * .25:.2f}s both"/>')
-    return svg(900, 12 + len(SKILLS) * 56, rows, t, "Skill levels: " + ", ".join(f"{l} {p}%" for l, p in SKILLS))
-
-
-def stack(t):
-    def row(items, y, name, reverse):
-        x, out = 0, ""
-        for _ in range(2):
-            for label in items:
-                tw = round(len(label) * 8.1)
-                cw = tw + 44
-                out += (f'<rect x="{x}" y="{y}" width="{cw}" height="40" rx="20" fill="{t["card"]}" stroke="{t["line"]}"/>'
-                        f'<circle cx="{x + 18}" cy="{y + 20}" r="3.5" fill="{t["accent"]}"/>'
-                        f'<text x="{x + 30}" y="{y + 25}" textLength="{tw}" lengthAdjust="spacingAndGlyphs" '
-                        f'class="s t" font-size="14" font-weight="600">{esc(label)}</text>')
-                x += cw + 12
-        loop = x / 2
-        frm, to = (f"-{loop:.1f}", "0") if reverse else ("0", f"-{loop:.1f}")
-        kf = f"@keyframes {name}{{from{{transform:translateX({frm}px)}}to{{transform:translateX({to}px)}}}}"
-        return f'<g style="animation:{name} {max(24, loop / 30):.0f}s linear infinite">{out}</g>', kf
-
-    g1, k1 = row(STACK_ROW_1, 8, "r1", False)
-    g2, k2 = row(STACK_ROW_2, 64, "r2", True)
-    defs = (f'<linearGradient id="fade" x1="0" x2="900" gradientUnits="userSpaceOnUse">'
-            f'<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".07" stop-color="#fff"/>'
-            f'<stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-            f'<mask id="fm"><rect width="900" height="112" fill="url(#fade)"/></mask>')
-    return svg(900, 112, f'<g mask="url(#fm)">{g1}{g2}</g>', t,
-               "Tools: " + ", ".join(STACK_ROW_1 + STACK_ROW_2), k1 + k2, defs)
+def tools(t):
+    W, GROUP_H, STEP, TILE = 900, 150, 102, 64
+    out = ""
+    n = 0
+    for g, (group, items) in enumerate(TOOL_GROUPS):
+        top = g * GROUP_H
+        out += f'<text x="{W / 2}" y="{top + 24}" text-anchor="middle" class="h t" font-size="18">{esc(group)}</text>'
+        out += crayon(CRAYONS[g % len(CRAYONS)], W / 2 - len(group) * 5.2 - 28, top + 17, .62, -32, g * -.3)
+        out += crayon(CRAYONS[(g + 3) % len(CRAYONS)], W / 2 + len(group) * 5.2 + 28, top + 17, .62, 32, g * -.7)
+        left = (W - (len(items) * STEP - (STEP - TILE))) / 2
+        for i, (label, key) in enumerate(items):
+            x, y = left + i * STEP, top + 42
+            if key in LOGOS:
+                brand = LOGOS[key]["hex"]
+                backing = ""
+                if key == "javascript":  # keep the real yellow, with dark letters behind it
+                    color = brand
+                    backing = f'<rect x="{x + 16}" y="{y + 16}" width="32" height="32" fill="#222222"/>'
+                elif contrast(brand, "#000000") < 1.6 and contrast(brand, t["card"]) < 2.4:  # black logos on dark
+                    color = t["text"]
+                else:
+                    color = readable(brand, t["card"], t["text"])
+                mark = backing + f'<path transform="translate({x + 15},{y + 15}) scale({34 / 24:.4f})" d="{LOGOS[key]["path"]}" fill="{color}"/>'
+            else:
+                color = readable(CRAYONS[n % len(CRAYONS)], t["card"], t["text"])
+                mark = stroke(GLYPHS[key], color, x + 14, y + 14, 36)
+            out += (f'<g class="dance" style="animation-delay:{n * -.17:.2f}s">'
+                    f'<rect x="{x}" y="{y}" width="{TILE}" height="{TILE}" rx="16" fill="{t["card"]}" stroke="{t["line"]}"/>'
+                    f'{mark}</g>'
+                    f'<text x="{x + TILE / 2}" y="{y + TILE + 18}" text-anchor="middle" class="s mu" font-size="11.5" font-weight="600">{esc(label)}</text>')
+            n += 1
+    alt = "Tools I work with. " + " ".join(f"{g}: {', '.join(l for l, _ in items)}." for g, items in TOOL_GROUPS)
+    return svg(W, GROUP_H * len(TOOL_GROUPS), out, t, alt, DANCE_CSS)
 
 
 def cta(t):
@@ -344,8 +359,8 @@ def cta(t):
 <rect width="216" height="56" rx="28" fill="{t["accent"]}"/>
 <rect width="216" height="56" rx="28" fill="none" stroke="{t["accent"]}" stroke-width="2" class="ring" style="animation:ping 2.4s ease-out infinite"/>
 <text x="108" y="35" text-anchor="middle" class="h" font-size="18" fill="{t["on_accent"]}">{esc(CTA_BUTTON)}</text></g>'''
-    defs = (f'<radialGradient id="g1"><stop offset="0" stop-color="{t["accent"]}" stop-opacity=".28"/>'
-            f'<stop offset="1" stop-color="{t["accent"]}" stop-opacity="0"/></radialGradient>')
+    defs = (f'<radialGradient id="g1"><stop offset="0" stop-color="{t["glow"]}" stop-opacity=".28"/>'
+            f'<stop offset="1" stop-color="{t["glow"]}" stop-opacity="0"/></radialGradient>')
     return svg(900, 220, inner, t, f"{CTA_1} {CTA_2} {CTA_BUTTON}", "", defs)
 
 
@@ -355,19 +370,19 @@ def build_theme(name, t, photo):
     files = {"hero": hero(t, photo), "now": now(t),
              "s-selected": section("Selected work", "2 projects", t),
              "s-extended": section("Extended builds", "4 projects", t),
-             "s-help": section("Where I can help a team", "6 areas", t),
-             "s-conduct": section("My code of conduct", "4 rules", t),
-             "s-tools": section("Tools I ship with", "python first", t),
+             "s-tools": section("Tools I work with", f"{sum(len(i) for _, i in TOOL_GROUPS)} and counting", t),
+             "s-analytics": section("GitHub analytics", "refreshes every 12 hours", t),
              "s-public": section("Building in public", "live contribution graph", t),
-             "rules": rules(t), "skills": skills(t), "stack": stack(t), "cta": cta(t)}
+             "tools": tools(t), "cta": cta(t)}
     for label, _u, w in LINKS:
         files[f"l-{label.lower()}"] = pill(label, w, t)
     for p in PROJECTS:
         files[f"p-{p[0].lower().replace(' ', '-')}"] = project(p, t)
-    for i, sv in enumerate(SERVICES):
-        files[f"sv-{i + 1}"] = service(sv, t)
     for fname, content in files.items():
         (out / f"{fname}.svg").write_text(content, encoding="utf-8")
+    for old in out.glob("*.svg"):  # drop panels that are no longer generated
+        if old.stem not in files:
+            old.unlink()
     return len(files)
 
 
@@ -387,10 +402,11 @@ def build_readme():
 
     sel = [p for p in PROJECTS if p[4] == "Selected"]
     ext = [p for p in PROJECTS if p[4] != "Selected"]
-    sv = [pic(f"sv-{i + 1}", f"{s[0]}: {s[1]}", 258) for i, s in enumerate(SERVICES)]
-    sv_rows = "\n".join(f'<p align="center">{" ".join(sv[i:i + 3])}</p>' for i in range(0, len(sv), 3))
     hdr = lambda n, a: f'<p align="center">{pic(n, a, 900)}</p>'
     snake_base = f"https://raw.githubusercontent.com/{USER}/{USER}/output"
+    tool_alt = "Tools I work with. " + " ".join(f"{g}: {', '.join(l for l, _ in i)}." for g, i in TOOL_GROUPS)
+    analytics = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{snake_base}/analytics-dark.svg">'
+                 f'<img src="{snake_base}/analytics-light.svg" alt="GitHub analytics: stats, top languages, contributions and streaks" width="900"></picture>')
     snake = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{snake_base}/snake-dark.svg">'
              f'<img src="{snake_base}/snake-light.svg" alt="Contribution graph being eaten by a snake" width="900"></picture>')
 
@@ -405,15 +421,11 @@ def build_readme():
 {hdr("s-extended", "Extended builds")}
 {cards(ext)}
 
-{hdr("s-help", "Where I can help a team")}
-{sv_rows}
+{hdr("s-tools", "Tools I work with")}
+<p align="center">{pic("tools", tool_alt, 900)}</p>
 
-{hdr("s-conduct", "My code of conduct")}
-<p align="center">{pic("rules", "My code of conduct", 900)}</p>
-
-{hdr("s-tools", "Tools I ship with")}
-<p align="center">{pic("skills", "Skill levels", 900)}</p>
-<p align="center">{pic("stack", "Tools: " + ", ".join(STACK_ROW_1 + STACK_ROW_2), 900)}</p>
+{hdr("s-analytics", "GitHub analytics")}
+<p align="center">{analytics}</p>
 
 {hdr("s-public", "Building in public")}
 <p align="center">{snake}</p>

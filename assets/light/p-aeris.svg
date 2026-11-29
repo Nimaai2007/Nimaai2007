@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="392" height="214" viewBox="0 0 392 214" role="img" aria-label="AERIS: Emergency-route prototype using A* routing, D* Lite replanning and safe-stop selection on a local road network. Stack: Python · A* · D* Lite · FastAPI · Leaflet"><title>AERIS: Emergency-route prototype using A* routing, D* Lite replanning and safe-stop selection on a local road network. Stack: Python · A* · D* Lite · FastAPI · Leaflet</title><defs></defs><style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="392" height="132" viewBox="0 0 392 132" role="img" aria-label="AERIS: Emergency routing prototype with A*, D* Lite replanning and safe stops. Stack: Python · FastAPI · Leaflet"><title>AERIS: Emergency routing prototype with A*, D* Lite replanning and safe stops. Stack: Python · FastAPI · Leaflet</title><defs><clipPath id="cc"><rect width="392" height="132" rx="19"/></clipPath><linearGradient id="sh"><stop offset="0" stop-color="#E8745C" stop-opacity="0"/><stop offset=".5" stop-color="#E8745C" stop-opacity=".16"/><stop offset="1" stop-color="#E8745C" stop-opacity="0"/></linearGradient></defs><style>
 .d{font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900}
 .h{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800}
 .s{font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif}
 .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
-.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#F5F2EA}
+.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#0A0A0A}
 .ring{transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinr{to{transform:rotate(-360deg)}}
@@ -11,10 +11,24 @@
 @keyframes drift{50%{transform:translate(34px,-24px)}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
-</style><rect x=".5" y=".5" width="391" height="213" rx="20" fill="#F4F4F5" stroke="#E1E1E6"/>
-<circle cx="35" cy="37" r="4" fill="#F5F2EA"/>
-<text x="46" y="41" class="m mu" font-size="12">Selected</text>
-<text x="364" y="41" text-anchor="end" class="m mu" font-size="12">GitHub</text>
-<path d="M368 38 l6 -6 m-5 0 h5 v5" fill="none" stroke="#5E5E69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,2)"/>
-<text x="28" y="80" class="h t" font-size="27">AERIS</text>
-<text x="28" y="108" class="s t" font-size="14">Emergency-route prototype using A* routing,</text><text x="28" y="129" class="s t" font-size="14">D* Lite replanning and safe-stop selection</text><text x="28" y="150" class="s t" font-size="14">on a local road network.</text><text x="28" y="176" class="m ac" font-size="12">Python · A* · D* Lite · FastAPI · Leaflet</text></svg>
+
+.dance,.wig,.bob{transform-box:fill-box;transform-origin:50% 80%}
+.dance{animation:dance 2.2s cubic-bezier(.34,1.56,.64,1) infinite}
+.wig{animation:wig 1.8s ease-in-out infinite}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-8px) rotate(-9deg)}36%{transform:translateY(0) rotate(7deg)}54%{transform:translateY(-4px) rotate(-4deg)}72%{transform:translateY(0) rotate(0)}}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes scribble{0%{stroke-dashoffset:100}45%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}.sheen{animation:sheen 5.5s ease-in-out infinite}@keyframes sheen{0%{transform:translateX(0) skewX(-14deg)}55%,100%{transform:translateX(640px) skewX(-14deg)}}@keyframes run{to{stroke-dashoffset:-100}}@keyframes pulse{50%{transform:scale(1.16)}}</style><g clip-path="url(#cc)">
+<rect width="392" height="132" fill="#F4F4F5"/>
+<rect class="sheen" x="-130" y="-20" width="90" height="172" fill="url(#sh)" style="animation-delay:0.55s"/>
+</g>
+<rect x="1" y="1" width="390" height="130" rx="18" fill="none" stroke="#E1E1E6" stroke-width="1.5"/>
+<rect x="1.5" y="1.5" width="389" height="129" rx="17.5" pathLength="100" fill="none" stroke="#E8745C" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 34" style="animation:run 7s linear infinite"/>
+<circle cx="44" cy="62" r="29" fill="#E8745C" fill-opacity=".14" class="ring" style="animation:pulse 2.6s ease-in-out 0.30s infinite"/>
+<g class="dance" style="animation-delay:-0.35s"><g opacity=".4"><path transform="translate(25.8,43.4) scale(0.833)" d="M9 41c1-15 27-5 27-19 M36 5a7 7 0 0 1 7 7c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 7-7z M9 41h.1" fill="none" stroke="#E8745C" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></g><path transform="translate(24,42) scale(0.833)" d="M9 41c1-15 27-5 27-19 M36 5a7 7 0 0 1 7 7c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 7-7z M9 41h.1" fill="none" stroke="#E8745C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="88" y="38" class="h t" font-size="20">AERIS</text>
+<text x="88" y="65" class="s t" font-size="12.5">Emergency routing prototype with A*, D*</text><text x="88" y="83" class="s t" font-size="12.5">Lite replanning and safe stops.</text>
+<text x="88" y="109" class="m mu" font-size="11">Python · FastAPI · Leaflet</text>
+<path d="M24 109 q3.3 -6 6.7 0 q3.3 6 6.7 0 q3.3 -6 6.7 0 q3.3 6 6.7 0 q3.3 -6 6.7 0 q3.3 6 6.7 0" pathLength="100" fill="none" stroke="#E8745C" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" style="animation:scribble 3.6s ease-in-out 0.40s infinite"/>
+<g transform="translate(362,30) rotate(28) scale(0.8)"><g class="dance" style="animation-delay:-0.40s"><rect x="-6" y="-18" width="12" height="28" rx="2.5" fill="#E8745C"/><rect x="-6" y="-12" width="12" height="15" fill="#fff" fill-opacity=".38"/><path d="M-6 -8h12 M-6 -1h12" stroke="#111" stroke-opacity=".45" stroke-width="1.4"/><path d="M-6 10h12L2 19h-4z" fill="#E8745C"/><path d="M-2.4 17h4.8L0 21z" fill="#E8745C" stroke="#111" stroke-opacity=".25"/></g></g></svg>

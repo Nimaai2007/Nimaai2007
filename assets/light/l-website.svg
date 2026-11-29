@@ -3,7 +3,7 @@
 .h{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800}
 .s{font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif}
 .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
-.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#F5F2EA}
+.t{fill:#15151A}.mu{fill:#5E5E69}.ac{fill:#0A0A0A}
 .ring{transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinr{to{transform:rotate(-360deg)}}
@@ -11,4 +11,12 @@
 @keyframes drift{50%{transform:translate(34px,-24px)}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
-</style><rect x=".5" y=".5" width="127" height="39" rx="20" fill="#F4F4F5" stroke="#E1E1E6"/><circle cx="22" cy="20" r="4" fill="#F5F2EA"/><text x="36" y="25" class="s t" font-size="14" font-weight="700">Website</text></svg>
+
+.dance,.wig,.bob{transform-box:fill-box;transform-origin:50% 80%}
+.dance{animation:dance 2.2s cubic-bezier(.34,1.56,.64,1) infinite}
+.wig{animation:wig 1.8s ease-in-out infinite}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-8px) rotate(-9deg)}36%{transform:translateY(0) rotate(7deg)}54%{transform:translateY(-4px) rotate(-4deg)}72%{transform:translateY(0) rotate(0)}}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+</style><rect x=".5" y=".5" width="127" height="39" rx="20" fill="#F4F4F5" stroke="#E1E1E6"/><g class="dance"><path transform="translate(14,11) scale(0.750)" d="M12 3a9 9 0 1 0 .1 0z M3 12h18 M12 3c-5 5-5 13 0 18 M12 3c5 5 5 13 0 18" fill="none" stroke="#9A6A1F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="40" y="25" class="s t" font-size="14" font-weight="700">Website</text></svg>
