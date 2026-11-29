@@ -26,7 +26,9 @@ ASSETS = ROOT / "assets"
 USER = "Nimaai2007"
 SITE = "https://ritwiknimaai.vercel.app/"
 PHOTO_URL = SITE + "images/image.png"
-PHOTO_FOCUS = 0.68   # crop a square from a tall photo: 0 = top, 1 = bottom
+PHOTO_FOCUS = 0.5    # crop a square from a tall photo: 0 = top, 1 = bottom
+PHOTO_PX = 416       # embedded photo size: 2x the 208px circle in the hero
+PHOTO_QUALITY = 78   # JPEG quality: lower = smaller file
 CONTACT = SITE + "#contact"
 
 NAME_TOP, NAME_BOTTOM = "RITWIK", "NIMAAI"
@@ -154,26 +156,24 @@ def load_photo(explicit, allow_download):
             print(f"  photo download failed ({exc}); using the RN monogram")
     if path is None:
         return None
-    raw = path.read_bytes()
-    mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp"}.get(
-        path.suffix.lstrip(".").lower(), "image/png")
     try:
         from PIL import Image
-        im = Image.open(io.BytesIO(raw)).convert("RGBA")
-        w, h = im.size
-        side = min(w, h)
-        left, top = (w - side) // 2, int((h - side) * PHOTO_FOCUS)
-        im = im.crop((left, top, left + side, top + side)).resize((480, 480), Image.LANCZOS)
-        buf = io.BytesIO()
-        if im.getchannel("A").getextrema()[0] < 255:
-            im.save(buf, "PNG", optimize=True)
-            mime = "image/png"
-        else:
-            im.convert("RGB").save(buf, "JPEG", quality=84, optimize=True)
-            mime = "image/jpeg"
-        raw = buf.getvalue()
     except ImportError:
-        print("  Pillow not installed: embedding the photo uncropped (pip install pillow to crop/resize)")
+        # never embed the original file: a camera photo makes hero.svg many MB
+        raise SystemExit("Pillow is required: pip install -r tools/requirements.txt")
+    im = Image.open(path).convert("RGBA")
+    w, h = im.size
+    side = min(w, h)
+    left, top = (w - side) // 2, int((h - side) * PHOTO_FOCUS)
+    im = im.crop((left, top, left + side, top + side)).resize((PHOTO_PX, PHOTO_PX), Image.LANCZOS)
+    buf = io.BytesIO()
+    if im.getchannel("A").getextrema()[0] < 255:
+        im.save(buf, "WEBP", quality=PHOTO_QUALITY, method=6)  # keeps transparency, far smaller than PNG
+        mime = "image/webp"
+    else:
+        im.convert("RGB").save(buf, "JPEG", quality=PHOTO_QUALITY, optimize=True, progressive=True)
+        mime = "image/jpeg"
+    raw = buf.getvalue()
     print(f"  photo: {path.name} ({len(raw) // 1024} KB embedded)")
     return mime, base64.b64encode(raw).decode()
 
