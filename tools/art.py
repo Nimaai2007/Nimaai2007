@@ -4,6 +4,7 @@ simple glyphs, brand logos (tools/icons.json, from Simple Icons, CC0) and
 the "dance" animations.
 """
 import json
+import re
 from pathlib import Path
 
 LOGOS = json.loads((Path(__file__).resolve().parent / "icons.json").read_text(encoding="utf-8"))
@@ -87,6 +88,17 @@ def squiggle(color, x, y, length=60, delay=0.0):
 
 
 SCRIBBLE_CSS = "@keyframes scribble{0%{stroke-dashoffset:100}45%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}"
+
+
+def slow(text, factor):
+    """Stretch every CSS animation duration and delay in an SVG by `factor`."""
+    def times(m):
+        return f"{float(m.group(1)) * factor:g}{m.group(2)}"
+
+    def declaration(m):
+        return m.group(1) + re.sub(r"(?<![\w.#])(-?(?:\d+(?:\.\d+)?|\.\d+))(ms|s)\b", times, m.group(2))
+
+    return re.sub(r"""(animation(?:-delay|-duration)?\s*:)([^;{}"']+)""", declaration, text)
 
 
 def _lum(h):

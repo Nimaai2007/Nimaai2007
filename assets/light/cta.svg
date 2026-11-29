@@ -12,10 +12,10 @@
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style><rect x=".5" y=".5" width="899" height="219" rx="24" fill="#F4F4F5" stroke="#E1E1E6"/>
-<circle cx="820" cy="30" r="190" fill="url(#g1)" style="animation:drift 14s ease-in-out infinite"/>
+<circle cx="820" cy="30" r="190" fill="url(#g1)" style="animation:drift 35s ease-in-out infinite"/>
 <text x="44" y="98" class="d t" font-size="44">You’ve got an idea.</text>
 <text x="44" y="150" class="d" font-size="44" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linejoin="round">I’ve got the code.</text>
 <g transform="translate(640,120)">
 <rect width="216" height="56" rx="28" fill="#0A0A0A"/>
-<rect width="216" height="56" rx="28" fill="none" stroke="#0A0A0A" stroke-width="2" class="ring" style="animation:ping 2.4s ease-out infinite"/>
+<rect width="216" height="56" rx="28" fill="none" stroke="#0A0A0A" stroke-width="2" class="ring" style="animation:ping 6s ease-out infinite"/>
 <text x="108" y="35" text-anchor="middle" class="h" font-size="18" fill="#F0EBE0">Say hello</text></g></svg>

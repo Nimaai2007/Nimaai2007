@@ -20,7 +20,7 @@ from string import Template
 from xml.sax.saxutils import escape
 
 from art import (CRAYONS, DANCE_CSS, DOODLES, GLYPHS, LOGOS, SCRIBBLE_CSS,
-                 contrast, crayon, doodle, readable, squiggle, stroke)
+                 contrast, crayon, doodle, readable, slow, squiggle, stroke)
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -32,6 +32,7 @@ PHOTO_URL = SITE + "images/image.png"
 PHOTO_FOCUS = 0.5    # crop a square from a tall photo: 0 = top, 1 = bottom
 PHOTO_PX = 416       # embedded photo size: 2x the 208px circle in the hero
 PHOTO_QUALITY = 78   # JPEG quality: lower = smaller file
+SLOWDOWN = 2.5       # animation pace for every SVG: 1 = original speed, higher = slower
 CONTACT = SITE + "#contact"
 
 NAME_TOP, NAME_BOTTOM = "RITWIK", "NIMAAI"
@@ -125,12 +126,12 @@ def wrap(text, width, max_lines):
 
 
 def svg(w, h, inner, t, alt, css="", defs=""):
-    return (
+    return slow((
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
         f'width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(alt)}">'
         f'<title>{esc(alt)}</title><defs>{defs}</defs>'
         f'<style>{BASE_CSS.safe_substitute(t)}{css}</style>{inner}</svg>'
-    )
+    ), SLOWDOWN)
 
 
 # ------------------------------- photo --------------------------------
@@ -201,18 +202,15 @@ def hero(t, photo):
     css = ("@keyframes slide{to{transform:translateX(-900px)}}"
            "@keyframes run{to{stroke-dashoffset:-200}}"
            "@keyframes runp{to{stroke-dashoffset:-100}}"
-           "@keyframes stripes{to{transform:translateX(64px)}}"
            "@keyframes halo{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.24);opacity:0}}"
            "@keyframes blink{50%{opacity:0}}")
     flow = "".join(
         f'<path d="{d}" fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linecap="round" '
         f'stroke-opacity=".28" stroke-dasharray="130 70" style="animation:run {sec}s linear infinite {way}"/>'
         for d, sec, way in (
-            ("M-20 112C170 40 330 170 520 96S800 20 930 96", 5, "normal"),
+            ("M-20 26C170 -8 330 48 520 22S800 4 930 34", 5, "normal"),
             ("M-20 342C190 420 370 300 560 356S800 396 930 300", 7, "reverse"),
             ("M470 -20C560 90 500 250 610 410", 6, "normal")))
-    stripes = "".join(f'<path d="M{x} 180l50 -90" stroke="{t["bg"]}" stroke-width="3.5" stroke-opacity=".3"/>'
-                      for x in range(-86, 480, 32))
     top_name = (f'x="42" y="172" textLength="430" lengthAdjust="spacingAndGlyphs" class="d" font-size="92"')
     low_name = (f'x="42" y="260" textLength="430" lengthAdjust="spacingAndGlyphs" class="d" font-size="92" '
                 f'fill="none" stroke="{t["accent"]}" stroke-linejoin="round" stroke-linecap="round"')
@@ -221,7 +219,7 @@ def hero(t, photo):
             f'<stop offset="1" stop-color="{t["glow"]}" stop-opacity="0"/></radialGradient>'
             f'<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">'
             f'<circle cx="2" cy="2" r="1.2" fill="{t["line"]}"/></pattern>'
-            f'<clipPath id="nc"><text {top_name}>{esc(NAME_TOP)}</text></clipPath>')
+            )
     inner = f'''<g clip-path="url(#hc)">
 <rect width="{W}" height="{H}" fill="{t["bg"]}"/>
 <rect width="{W}" height="{H}" fill="url(#dots)" opacity=".7"/>
@@ -233,9 +231,8 @@ def hero(t, photo):
 <circle cx="66" cy="58" r="5" fill="{t["accent"]}"/>
 <circle cx="66" cy="58" r="5" fill="{t["accent"]}" class="ring" style="animation:ping 2.2s ease-out infinite"/>
 <text x="82" y="63" class="s t" font-size="14" font-weight="600">{esc(STATUS)}</text>
-<text {top_name} transform="translate(6,6)" style="fill:none" stroke="{t["accent"]}" stroke-opacity=".65" stroke-width="1.6" stroke-dasharray="34 16" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="-200" dur="5s" repeatCount="indefinite"/>{esc(NAME_TOP)}</text>
+<text {top_name} transform="translate(6,6)" style="fill:none;animation:run 5s linear infinite" stroke="{t["accent"]}" stroke-opacity=".65" stroke-width="1.6" stroke-dasharray="34 16" stroke-linecap="round">{esc(NAME_TOP)}</text>
 <text {top_name} style="fill:{t["text"]}">{esc(NAME_TOP)}</text>
-<g clip-path="url(#nc)"><g style="animation:stripes 1.6s linear infinite">{stripes}</g></g>
 <text {low_name} stroke-width="2" stroke-opacity=".4">{esc(NAME_BOTTOM)}</text>
 <text {low_name} stroke-width="3.2" stroke-dasharray="120 80" style="animation:run 3.2s linear infinite">{esc(NAME_BOTTOM)}</text>
 <path d="M44 275H472" stroke="{t["accent"]}" stroke-width="3" stroke-linecap="round" stroke-dasharray="60 14 6 20" style="animation:run 4s linear infinite"/>

@@ -13,9 +13,9 @@
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 
 .dance,.wig,.bob{transform-box:fill-box;transform-origin:50% 80%}
-.dance{animation:dance 2.2s cubic-bezier(.34,1.56,.64,1) infinite}
-.wig{animation:wig 1.8s ease-in-out infinite}
-.bob{animation:bob 2.6s ease-in-out infinite}
+.dance{animation:dance 5.5s cubic-bezier(.34,1.56,.64,1) infinite}
+.wig{animation:wig 4.5s ease-in-out infinite}
+.bob{animation:bob 6.5s ease-in-out infinite}
 @keyframes dance{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-8px) rotate(-9deg)}36%{transform:translateY(0) rotate(7deg)}54%{transform:translateY(-4px) rotate(-4deg)}72%{transform:translateY(0) rotate(0)}}
 @keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}

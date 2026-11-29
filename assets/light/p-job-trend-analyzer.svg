@@ -13,22 +13,22 @@
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 
 .dance,.wig,.bob{transform-box:fill-box;transform-origin:50% 80%}
-.dance{animation:dance 2.2s cubic-bezier(.34,1.56,.64,1) infinite}
-.wig{animation:wig 1.8s ease-in-out infinite}
-.bob{animation:bob 2.6s ease-in-out infinite}
+.dance{animation:dance 5.5s cubic-bezier(.34,1.56,.64,1) infinite}
+.wig{animation:wig 4.5s ease-in-out infinite}
+.bob{animation:bob 6.5s ease-in-out infinite}
 @keyframes dance{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-8px) rotate(-9deg)}36%{transform:translateY(0) rotate(7deg)}54%{transform:translateY(-4px) rotate(-4deg)}72%{transform:translateY(0) rotate(0)}}
 @keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes scribble{0%{stroke-dashoffset:100}45%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}.sheen{animation:sheen 5.5s ease-in-out infinite}@keyframes sheen{0%{transform:translateX(0) skewX(-14deg)}55%,100%{transform:translateX(640px) skewX(-14deg)}}@keyframes run{to{stroke-dashoffset:-100}}@keyframes pulse{50%{transform:scale(1.16)}}</style><g clip-path="url(#cc)">
+@keyframes scribble{0%{stroke-dashoffset:100}45%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}.sheen{animation:sheen 13.75s ease-in-out infinite}@keyframes sheen{0%{transform:translateX(0) skewX(-14deg)}55%,100%{transform:translateX(640px) skewX(-14deg)}}@keyframes run{to{stroke-dashoffset:-100}}@keyframes pulse{50%{transform:scale(1.16)}}</style><g clip-path="url(#cc)">
 <rect width="392" height="132" fill="#F4F4F5"/>
-<rect class="sheen" x="-130" y="-20" width="90" height="172" fill="url(#sh)" style="animation-delay:2.20s"/>
+<rect class="sheen" x="-130" y="-20" width="90" height="172" fill="url(#sh)" style="animation-delay:5.5s"/>
 </g>
 <rect x="1" y="1" width="390" height="130" rx="18" fill="none" stroke="#E1E1E6" stroke-width="1.5"/>
-<rect x="1.5" y="1.5" width="389" height="129" rx="17.5" pathLength="100" fill="none" stroke="#9B7BE0" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 34" style="animation:run 7s linear infinite"/>
-<circle cx="44" cy="62" r="29" fill="#9B7BE0" fill-opacity=".14" class="ring" style="animation:pulse 2.6s ease-in-out 1.20s infinite"/>
-<g class="dance" style="animation-delay:-1.40s"><g opacity=".4"><path transform="translate(25.8,43.4) scale(0.833)" d="M6 6v36h37 M13 32l9-11 7 6 12-15 M32 12h9v9" fill="none" stroke="#9B7BE0" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></g><path transform="translate(24,42) scale(0.833)" d="M6 6v36h37 M13 32l9-11 7 6 12-15 M32 12h9v9" fill="none" stroke="#9B7BE0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="1.5" y="1.5" width="389" height="129" rx="17.5" pathLength="100" fill="none" stroke="#9B7BE0" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 34" style="animation:run 17.5s linear infinite"/>
+<circle cx="44" cy="62" r="29" fill="#9B7BE0" fill-opacity=".14" class="ring" style="animation:pulse 6.5s ease-in-out 3s infinite"/>
+<g class="dance" style="animation-delay:-3.5s"><g opacity=".4"><path transform="translate(25.8,43.4) scale(0.833)" d="M6 6v36h37 M13 32l9-11 7 6 12-15 M32 12h9v9" fill="none" stroke="#9B7BE0" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></g><path transform="translate(24,42) scale(0.833)" d="M6 6v36h37 M13 32l9-11 7 6 12-15 M32 12h9v9" fill="none" stroke="#9B7BE0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
 <text x="88" y="38" class="h t" font-size="20">Job Trend Analyzer</text>
 <text x="88" y="65" class="s t" font-size="12.5">Offline resume skill extraction, job</text><text x="88" y="83" class="s t" font-size="12.5">matching and gap scores.</text>
 <text x="88" y="109" class="m mu" font-size="11">spaCy · TF-IDF · LightGBM</text>
-<path d="M24 109 q3.3 -6 6.7 0 q3.3 6 6.7 0 q3.3 -6 6.7 0 q3.3 6 6.7 0 q3.3 -6 6.7 0 q3.3 6 6.7 0" pathLength="100" fill="none" stroke="#9B7BE0" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" style="animation:scribble 3.6s ease-in-out 1.60s infinite"/>
-<g transform="translate(362,30) rotate(28) scale(0.8)"><g class="dance" style="animation-delay:-1.60s"><rect x="-6" y="-18" width="12" height="28" rx="2.5" fill="#9B7BE0"/><rect x="-6" y="-12" width="12" height="15" fill="#fff" fill-opacity=".38"/><path d="M-6 -8h12 M-6 -1h12" stroke="#111" stroke-opacity=".45" stroke-width="1.4"/><path d="M-6 10h12L2 19h-4z" fill="#9B7BE0"/><path d="M-2.4 17h4.8L0 21z" fill="#9B7BE0" stroke="#111" stroke-opacity=".25"/></g></g></svg>
+<path d="M24 109 q3.3 -6 6.7 0 q3.3 6 6.7 0 q3.3 -6 6.7 0 q3.3 6 6.7 0 q3.3 -6 6.7 0 q3.3 6 6.7 0" pathLength="100" fill="none" stroke="#9B7BE0" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" style="animation:scribble 9s ease-in-out 4s infinite"/>
+<g transform="translate(362,30) rotate(28) scale(0.8)"><g class="dance" style="animation-delay:-4s"><rect x="-6" y="-18" width="12" height="28" rx="2.5" fill="#9B7BE0"/><rect x="-6" y="-12" width="12" height="15" fill="#fff" fill-opacity=".38"/><path d="M-6 -8h12 M-6 -1h12" stroke="#111" stroke-opacity=".45" stroke-width="1.4"/><path d="M-6 10h12L2 19h-4z" fill="#9B7BE0"/><path d="M-2.4 17h4.8L0 21z" fill="#9B7BE0" stroke="#111" stroke-opacity=".25"/></g></g></svg>

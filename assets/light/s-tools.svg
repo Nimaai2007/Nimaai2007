@@ -13,9 +13,9 @@
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 
 .dance,.wig,.bob{transform-box:fill-box;transform-origin:50% 80%}
-.dance{animation:dance 2.2s cubic-bezier(.34,1.56,.64,1) infinite}
-.wig{animation:wig 1.8s ease-in-out infinite}
-.bob{animation:bob 2.6s ease-in-out infinite}
+.dance{animation:dance 5.5s cubic-bezier(.34,1.56,.64,1) infinite}
+.wig{animation:wig 4.5s ease-in-out infinite}
+.bob{animation:bob 6.5s ease-in-out infinite}
 @keyframes dance{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-8px) rotate(-9deg)}36%{transform:translateY(0) rotate(7deg)}54%{transform:translateY(-4px) rotate(-4deg)}72%{transform:translateY(0) rotate(0)}}
 @keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -23,4 +23,4 @@
 <text x="900" y="34" text-anchor="end" class="m mu" font-size="12.5">25 and counting</text>
 <line x1="0" y1="52" x2="900" y2="52" stroke="#E1E1E6" stroke-width="1.5"/>
 <rect x="0" y="50" width="64" height="4" rx="2" fill="#0A0A0A"/>
-<g transform="translate(300,26) rotate(30) scale(0.85)"><g class="dance" style="animation-delay:0.00s"><rect x="-6" y="-18" width="12" height="28" rx="2.5" fill="#6DAF4F"/><rect x="-6" y="-12" width="12" height="15" fill="#fff" fill-opacity=".38"/><path d="M-6 -8h12 M-6 -1h12" stroke="#111" stroke-opacity=".45" stroke-width="1.4"/><path d="M-6 10h12L2 19h-4z" fill="#6DAF4F"/><path d="M-2.4 17h4.8L0 21z" fill="#6DAF4F" stroke="#111" stroke-opacity=".25"/></g></g></svg>
+<g transform="translate(300,26) rotate(30) scale(0.85)"><g class="dance" style="animation-delay:0s"><rect x="-6" y="-18" width="12" height="28" rx="2.5" fill="#6DAF4F"/><rect x="-6" y="-12" width="12" height="15" fill="#fff" fill-opacity=".38"/><path d="M-6 -8h12 M-6 -1h12" stroke="#111" stroke-opacity=".45" stroke-width="1.4"/><path d="M-6 10h12L2 19h-4z" fill="#6DAF4F"/><path d="M-2.4 17h4.8L0 21z" fill="#6DAF4F" stroke="#111" stroke-opacity=".25"/></g></g></svg>
