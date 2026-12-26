@@ -13,14 +13,12 @@ import argparse
 import base64
 import io
 import math
-import textwrap
 import urllib.request
 from pathlib import Path
 from string import Template
 from xml.sax.saxutils import escape
 
-from art import (CRAYONS, DANCE_CSS, DOODLES, GLYPHS, LOGOS, SCRIBBLE_CSS,
-                 contrast, crayon, doodle, readable, slow, squiggle, stroke)
+from art import CRAYONS, DANCE_CSS, GLYPHS, LOGOS, contrast, crayon, readable, slow, stroke
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -40,8 +38,7 @@ ROLE = "M.Sc. Artificial Intelligence & Machine Learning"
 SCHOOL = "Coimbatore Institute of Technology"
 TAGLINE = "I build ML systems and full-stack apps."
 STATUS = "Open to AI/ML internships"
-MARQUEE = "RITWIK NIMAAI \u00a0\u2022\u00a0 AI & ML \u00a0\u2022\u00a0 OPEN TO INTERNSHIPS \u00a0\u2022\u00a0 "
-ORBIT = ["Python", "FastAPI", "Neo4j"]
+ORBIT = ["Python", "FastAPI", "Neo4j"]   # labels circling the photo
 
 NOW_1 = "Now: fine-tuning an LLM to summarize documents and extract information from a Neo4j graph."
 NOW_2 = "Open to remote or on-site AI/ML internships across India."
@@ -52,22 +49,6 @@ LINKS = [
     ("GitHub", f"https://github.com/{USER}", 118),
     ("LinkedIn", "https://www.linkedin.com/in/ritwik-nimaai-8b8585374", 128),
     ("Email", "mailto:ritwiknimaai@gmail.com", 108),
-]
-
-# (title, short description, stack, url, group)
-PROJECTS = [
-    ("TRACE", "Compliance platform that finds conflicts and gaps, and cites its evidence.",
-     "Next.js \u00b7 FastAPI \u00b7 Neo4j", "https://github.com/hayk015/TRACE", "Selected"),
-    ("AERIS", "Emergency routing prototype with A*, D* Lite replanning and safe stops.",
-     "Python \u00b7 FastAPI \u00b7 Leaflet", f"https://github.com/{USER}/AERIS", "Selected"),
-    ("Event Scrapper", "Scrapes fests and hackathons, cleans them with an LLM, serves an API.",
-     "Python \u00b7 Temporal \u00b7 Gemini", f"https://github.com/{USER}/Event_Scapper", "Extended"),
-    ("Signify", "Sign language video to grammatical English, with speech output.",
-     "OpenCV \u00b7 MediaPipe \u00b7 CNN + LSTM", f"https://github.com/{USER}/Signify", "Extended"),
-    ("Job Trend Analyzer", "Offline resume skill extraction, job matching and gap scores.",
-     "spaCy \u00b7 TF-IDF \u00b7 LightGBM", f"https://github.com/{USER}/Resume-Job-analyzer-ML-model", "Extended"),
-    ("Portfolio", "Personal site with scroll-driven motion and an AI/ML focus.",
-     "HTML5 \u00b7 CSS3 \u00b7 JavaScript", f"https://github.com/{USER}/Ritwiknimaai", "Extended"),
 ]
 
 # "Tools I work with": (group, [(label, icon)]). An icon is a key in
@@ -86,6 +67,9 @@ TOOL_GROUPS = [
 
 CTA_1, CTA_2, CTA_BUTTON = "You\u2019ve got an idea.", "I\u2019ve got the code.", "Say hello"
 FOOTER = "\u00a9 2026 Ritwik Nimaai \u00b7 CIT Coimbatore \u00b7 AI & ML"
+
+# Hero colours (same on both GitHub themes)
+HERO_BG, HERO_CREAM, HERO_GREY = "#363636", "#F3F1EC", "#96969C"
 
 # Colours, from the portfolio stylesheet: ink #0A0A0A, cream #F0EBE0, gold #E4B36D.
 # `mark` is the gold used for data (darker on light so it stays readable).
@@ -115,14 +99,6 @@ BASE_CSS = Template("""
 
 def esc(s):
     return escape(s, {'"': "&quot;"})
-
-
-def wrap(text, width, max_lines):
-    lines = textwrap.wrap(text, width)
-    if len(lines) > max_lines:
-        print(f"  warning: text too long ({len(lines)} lines > {max_lines}): {text[:40]}...")
-        lines = lines[:max_lines]
-    return lines
 
 
 def svg(w, h, inner, t, alt, css="", defs=""):
@@ -175,81 +151,176 @@ def load_photo(explicit, allow_download):
 
 
 # ------------------------------- assets -------------------------------
+def shine(key, texts, width, height, colour, seconds=3.2, delay=0.0, y=0, x=0):
+    """A soft band of colour that keeps sweeping across some text. Returns (defs, body, css)."""
+    band = 110
+    defs = (f'<clipPath id="{key}">{texts}</clipPath>'
+            f'<linearGradient id="{key}g"><stop offset="0" stop-color="{colour}" stop-opacity="0"/>'
+            f'<stop offset=".5" stop-color="{colour}"/><stop offset="1" stop-color="{colour}" stop-opacity="0"/></linearGradient>')
+    body = (f'<g clip-path="url(#{key})"><rect x="{x - band}" y="{y}" width="{band}" height="{height}" fill="url(#{key}g)" '
+            f'style="animation:{key} {seconds}s ease-in-out {delay}s infinite"/></g>')
+    css = f"@keyframes {key}{{0%{{transform:translateX(0)}}65%,100%{{transform:translateX({width + band}px)}}}}"
+    return defs, body, css
+
+
+# Hand-lettered script for the name. Cap top 0, x-height 70, baseline 170.
+# letter: (advance width, x of the dot or None, [(tone, path)]) with "c" = off-white, "k" = light grey
+SCRIPT = {
+    "R": (112, None, [("c", "M30 8C32 60 26 122 14 170"),
+                      ("c", "M10 56C-6 52-10 34 2 21C16 4 46-3 70 4C100 14 110 46 90 68C76 84 52 90 28 86"),
+                      ("k", "M40 87C68 92 72 134 86 156C96 172 112 170 120 154")]),
+    "i": (30, 11, [("c", "M12 74C13 104 6 134 10 154C14 174 30 172 38 158")]),
+    "t": (62, None, [("c", "M28 24C30 70 18 130 25 153C32 176 56 172 66 154"),
+                     ("k", "M2 76C16 62 34 80 58 68")]),
+    "w": (118, None, [("c", "M6 74C-2 116 0 170 28 170C52 170 56 128 56 98"),
+                      ("k", "M56 98C54 134 58 170 82 170C112 170 118 120 106 92C98 72 112 60 130 68")]),
+    "k": (76, None, [("c", "M20 6C22 60 16 120 8 170"),
+                     ("k", "M70 72C56 102 36 118 14 122"),
+                     ("c", "M30 118C56 118 44 170 68 170C76 170 82 164 86 154")]),
+    "N": (146, None, [("c", "M2 46C-4 18 24 0 34 20C40 36 30 120 20 170"),
+                      ("k", "M34 22C52 64 76 124 94 160"),
+                      ("c", "M94 160C102 176 112 160 112 134C112 98 112 66 120 38C127 12 144 2 158 14")]),
+    "m": (130, None, [("c", "M10 72C12 104 8 138 6 170"),
+                      ("k", "M9 108C18 74 62 60 62 100C62 126 60 150 60 170"),
+                      ("c", "M62 108C72 74 116 60 114 100C113 126 108 146 116 160C122 172 136 168 140 156")]),
+    "a": (96, None, [("c", "M74 92C62 68 28 66 12 96C-4 128 6 170 40 170C68 170 82 144 76 120C70 100 44 100 38 118C34 132 46 142 58 134"),
+                     ("k", "M84 72C86 104 74 140 82 160C90 176 104 168 108 156")]),
+}
+
+
 def hero(t, photo):
-    W, H = 900, 440
-    cx, cy, r = 722, 190, 104
+    """The name writes itself in script, dots bounce in, a flourish underlines it, then it unwrites."""
+    W, H = 900, 458
+    cx, cy, r = 716, 220, 108
+    scale, left, gap = 0.7, 58, 26
+    cream, grey, bg = HERO_CREAM, HERO_GREY, HERO_BG
+    cycle = 4.8  # SLOWDOWN stretches this to 12 s
+
+    words = [(NAME_TOP.title(), 70), (NAME_BOTTOM.title(), 200)]
+    missing = sorted(set("".join(w for w, _ in words)) - set(SCRIPT))
+    if missing:
+        raise SystemExit(f"add these letters to SCRIPT in tools/build.py: {missing}")
+    total = sum(len(SCRIPT[ch][2]) for word, _ in words for ch in word)
+    frames = []
+
+    def line(key, d, colour, width, start, length, end, fade=4):
+        """One stroke that draws from `start` to `start+length` % and retracts at `end` %."""
+        frames.append(f"@keyframes {key}{{0%,{start:.2f}%{{stroke-dashoffset:101}}"
+                      f"{start + length:.2f}%,{end:.2f}%{{stroke-dashoffset:0}}"
+                      f"{end + fade:.2f}%,100%{{stroke-dashoffset:101}}}}")
+        return (f'<path d="{d}" pathLength="100" fill="none" stroke="{colour}" stroke-width="{width}" stroke-linecap="round" '
+                f'stroke-linejoin="round" stroke-dasharray="100 200" style="animation:{key} {cycle}s ease-in-out infinite"/>')
+
+    def sparks(key, x, y, at, angles=(-150, -112, -68, -30), inner=20, outer=34):
+        frames.append(f"@keyframes {key}{{0%,{at - .1:.2f}%{{opacity:0;transform:scale(.4)}}"
+                      f"{at:.2f}%{{opacity:1;transform:scale(.75)}}{at + 7:.2f}%{{opacity:0;transform:scale(1.4)}}100%{{opacity:0}}}}")
+        rays = "".join(
+            f'<line x1="{inner * math.cos(math.radians(a)):.1f}" y1="{inner * math.sin(math.radians(a)):.1f}" '
+            f'x2="{outer * math.cos(math.radians(a)):.1f}" y2="{outer * math.sin(math.radians(a)):.1f}"/>' for a in angles)
+        return (f'<g transform="translate({x},{y})"><g opacity="0" stroke="{cream}" stroke-width="4.5" stroke-linecap="round" '
+                f'style="animation:{key} {cycle}s ease-out infinite">{rays}</g></g>')
+
+    name, n, dots = "", 0, 0
+    for word, top in words:
+        x, ink = 0, ""
+        for ch in word:
+            advance, dot, strokes = SCRIPT[ch]
+            letter = ""
+            for tone, d in strokes:
+                a = 3 + 29 * n / (total - 1)            # written in reading order
+                u = 83 + 9 * (total - 1 - n) / (total - 1)  # unwritten last-first
+                if tone == "c":  # a grey line runs just ahead of the off-white one
+                    letter += line(f"g{n}", d, grey, 14, a - 2, 7, u + 1.6)
+                letter += line(f"s{n}", d, cream if tone == "c" else grey, 17, a, 7, u)
+                n += 1
+            if dot is not None:
+                land = a + 8
+                frames.append(f"@keyframes d{dots}{{0%,{land - 4:.2f}%{{opacity:0;transform:translateY(-70px)}}"
+                              f"{land - 3.9:.2f}%{{opacity:1}}{land:.2f}%{{transform:translateY(0)}}"
+                              f"{land + 2:.2f}%{{transform:translateY(-18px)}}{land + 4:.2f}%{{transform:translateY(0)}}"
+                              f"{land + 5.2:.2f}%{{transform:translateY(-5px)}}{land + 6.4:.2f}%,{u:.2f}%{{opacity:1;transform:translateY(0)}}"
+                              f"{u + 3:.2f}%,100%{{opacity:0;transform:translateY(0)}}}}")
+                letter += (f'<circle cx="{dot}" cy="34" r="12.5" fill="{cream}" style="animation:d{dots} {cycle}s ease-in infinite"/>'
+                           + sparks(f"b{dots}", dot, 34, land))
+                dots += 1
+            ink += f'<g transform="translate({x},0)">{letter}</g>'
+            x += advance + gap
+        name += f'<g transform="translate({left},{top}) scale({scale}) skewX(-7)">{ink}</g>'
+
+    # the flourish: a wave under the name that ends in a curl
+    flourish = line("fl", "M46 348C116 330 176 356 260 344S420 328 480 342C512 350 532 330 520 320",
+                    grey, 7, 40, 9, 81, 6)
+    flourish += sparks("fs", 524, 322, 49, (-70, -30, 10, 50), 16, 28)
+
     if photo:
         face = (f'<clipPath id="pc"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>'
-                f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{t["card"]}"/>'
                 f'<image xlink:href="data:{photo[0]};base64,{photo[1]}" x="{cx - r}" y="{cy - r}" '
                 f'width="{2 * r}" height="{2 * r}" clip-path="url(#pc)" preserveAspectRatio="xMidYMid slice"/>')
     else:
-        face = (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{t["card"]}"/>'
-                f'<text x="{cx}" y="{cy + 26}" text-anchor="middle" class="d" font-size="76" fill="{t["accent"]}">RN</text>')
+        face = (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{bg}"/>'
+                f'<text x="{cx}" y="{cy + 26}" text-anchor="middle" class="d" font-size="76" fill="{cream}">RN</text>')
+
+    # rings and orbiting labels, as in the first version of this hero
     chips = ""
     for i, label in enumerate(ORBIT):
-        a = math.radians(-90 + i * 360 / len(ORBIT))
-        x, y = cx + 128 * math.cos(a), cy + 128 * math.sin(a)
+        angle = math.radians(-90 + i * 360 / len(ORBIT))
+        x, y = cx + (r + 24) * math.cos(angle), cy + (r + 24) * math.sin(angle)
         cw = len(label) * 8 + 24
+        box = f'x="{-cw / 2}" y="-13" width="{cw}" height="26" rx="13"'
         chips += (f'<g transform="translate({x:.1f},{y:.1f})"><g class="ring" style="animation:spinr 32s linear infinite">'
-                  f'<rect x="{-cw / 2}" y="-13" width="{cw}" height="26" rx="13" fill="{t["card"]}" fill-opacity=".62" stroke="{t["accent"]}" stroke-opacity=".45" stroke-width="1.5"/>'
-                  f'<rect x="{-cw / 2}" y="-13" width="{cw}" height="26" rx="13" pathLength="100" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-dasharray="20 30" style="animation:runp 3s linear {i * -.6:.1f}s infinite"/>'
-                  f'<text x="0" y="4.5" text-anchor="middle" class="s t" font-size="12.5" font-weight="700" opacity=".82">{esc(label)}</text></g></g>')
-    marquee = "".join(
-        f'<text x="{x}" y="424" textLength="900" lengthAdjust="spacing" xml:space="preserve" class="d" '
-        f'font-size="19" fill="{t["on_accent"]}">{esc(MARQUEE)}</text>' for x in (0, 900))
-    # moving lines, all in the accent colour. Each dash pattern repeats exactly over its keyframe.
-    css = ("@keyframes slide{to{transform:translateX(-900px)}}"
-           "@keyframes run{to{stroke-dashoffset:-200}}"
-           "@keyframes runp{to{stroke-dashoffset:-100}}"
-           "@keyframes halo{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.24);opacity:0}}"
-           "@keyframes blink{50%{opacity:0}}")
-    flow = "".join(
-        f'<path d="{d}" fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linecap="round" '
-        f'stroke-opacity=".28" stroke-dasharray="130 70" style="animation:run {sec}s linear infinite {way}"/>'
-        for d, sec, way in (
-            ("M-20 26C170 -8 330 48 520 22S800 4 930 34", 5, "normal"),
-            ("M-20 342C190 420 370 300 560 356S800 396 930 300", 7, "reverse"),
-            ("M470 -20C560 90 500 250 610 410", 6, "normal")))
-    top_name = (f'x="42" y="172" textLength="430" lengthAdjust="spacingAndGlyphs" class="d" font-size="92"')
-    low_name = (f'x="42" y="260" textLength="430" lengthAdjust="spacingAndGlyphs" class="d" font-size="92" '
-                f'fill="none" stroke="{t["accent"]}" stroke-linejoin="round" stroke-linecap="round"')
-    defs = (f'<clipPath id="hc"><rect width="{W}" height="{H}" rx="24"/></clipPath>'
-            f'<radialGradient id="g1"><stop offset="0" stop-color="{t["glow"]}" stop-opacity=".30"/>'
-            f'<stop offset="1" stop-color="{t["glow"]}" stop-opacity="0"/></radialGradient>'
-            f'<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">'
-            f'<circle cx="2" cy="2" r="1.2" fill="{t["line"]}"/></pattern>'
-            )
-    inner = f'''<g clip-path="url(#hc)">
-<rect width="{W}" height="{H}" fill="{t["bg"]}"/>
-<rect width="{W}" height="{H}" fill="url(#dots)" opacity=".7"/>
-<circle cx="760" cy="120" r="250" fill="url(#g1)" style="animation:drift 14s ease-in-out infinite"/>
-<circle cx="90" cy="430" r="170" fill="url(#g1)" opacity=".6" style="animation:drift 18s ease-in-out infinite reverse"/>
-{flow}
-<rect x="44" y="40" width="262" height="36" rx="18" fill="{t["card"]}" stroke="{t["line"]}"/>
-<rect x="44" y="40" width="262" height="36" rx="18" pathLength="100" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-dasharray="18 32" style="animation:runp 4s linear infinite"/>
-<circle cx="66" cy="58" r="5" fill="{t["accent"]}"/>
-<circle cx="66" cy="58" r="5" fill="{t["accent"]}" class="ring" style="animation:ping 2.2s ease-out infinite"/>
-<text x="82" y="63" class="s t" font-size="14" font-weight="600">{esc(STATUS)}</text>
-<text {top_name} transform="translate(6,6)" style="fill:none;animation:run 5s linear infinite" stroke="{t["accent"]}" stroke-opacity=".65" stroke-width="1.6" stroke-dasharray="34 16" stroke-linecap="round">{esc(NAME_TOP)}</text>
-<text {top_name} style="fill:{t["text"]}">{esc(NAME_TOP)}</text>
-<text {low_name} stroke-width="2" stroke-opacity=".4">{esc(NAME_BOTTOM)}</text>
-<text {low_name} stroke-width="3.2" stroke-dasharray="120 80" style="animation:run 3.2s linear infinite">{esc(NAME_BOTTOM)}</text>
-<path d="M44 275H472" stroke="{t["accent"]}" stroke-width="3" stroke-linecap="round" stroke-dasharray="60 14 6 20" style="animation:run 4s linear infinite"/>
-<text x="44" y="302" class="s t" font-size="18" font-weight="600">{esc(ROLE)}</text>
-<text x="44" y="327" class="s mu" font-size="15">{esc(SCHOOL)}</text>
-<text x="44" y="362" textLength="296" class="s t" font-size="16">{esc(TAGLINE)}</text>
-<rect x="346" y="348" width="9" height="17" fill="{t["accent"]}" style="animation:blink 1s step-end infinite"/>
-<circle cx="{cx}" cy="{cy}" r="124" fill="none" stroke="{t["accent"]}" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="3 9" stroke-linecap="round" class="ring" style="animation:spin 20s linear infinite"/>
-<circle cx="{cx}" cy="{cy}" r="{r + 5}" fill="none" stroke="{t["accent"]}" stroke-width="2" class="ring" style="animation:halo 2.8s ease-out infinite"/>
-<circle cx="{cx}" cy="{cy}" r="{r + 5}" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-opacity=".45"/>
-<circle cx="{cx}" cy="{cy}" r="{r + 5}" pathLength="100" fill="none" stroke="{t["accent"]}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="22 28" style="animation:runp 3.6s linear infinite"/>
+                  f'<rect {box} fill="{bg}" fill-opacity=".85" stroke="{cream}" stroke-opacity=".45" stroke-width="1.5"/>'
+                  f'<rect {box} pathLength="100" fill="none" stroke="{cream}" stroke-width="2" stroke-linecap="round" '
+                  f'stroke-dasharray="20 30" style="animation:runp 3s linear {i * -.6:.1f}s infinite"/>'
+                  f'<text x="0" y="4.5" text-anchor="middle" class="s" font-size="12.5" font-weight="700" fill="{cream}">{esc(label)}</text></g></g>')
+    circle = f'cx="{cx}" cy="{cy}"'
+    behind = (f'<circle {circle} r="{r + 20}" fill="none" stroke="{cream}" stroke-opacity=".45" stroke-width="1.5" '
+              f'stroke-dasharray="3 9" stroke-linecap="round" class="ring" style="animation:spin 20s linear infinite"/>'
+              f'<circle {circle} r="{r + 5}" fill="none" stroke="{cream}" stroke-width="2" class="ring" style="animation:halo 2.8s ease-out infinite"/>'
+              f'<circle {circle} r="{r + 5}" fill="none" stroke="{cream}" stroke-width="2" stroke-opacity=".45"/>'
+              f'<circle {circle} r="{r + 5}" pathLength="100" fill="none" stroke="{cream}" stroke-width="4.5" stroke-linecap="round" '
+              f'stroke-dasharray="22 28" style="animation:runp 3.6s linear infinite"/>')
+    orbit = f'<g class="ring" style="transform-origin:{cx}px {cy}px;transform-box:view-box;animation:spin 32s linear infinite">{chips}</g>'
+
+    # sub heading and school line: rise in, then light keeps sweeping across them
+    role = f'<text x="46" y="388" textLength="412" class="s" font-size="18" font-weight="600">{esc(ROLE)}</text>'
+    school = f'<text x="46" y="412" textLength="238" class="s" font-size="14.5">{esc(SCHOOL)}</text>'
+    sweep_defs, sweep, sweep_css = shine("sweep", role + school, 420, 48, grey, 3, .6, 370, 46)
+
+    # tagline: typed out, held, erased. The cover slides off the text one letter at a time
+    typed = 296
+    tagline = (f'<text x="46" y="438" textLength="{typed}" class="s" font-size="15" fill="{cream}">{esc(TAGLINE)}</text>'
+               f'<rect x="46" y="422" width="{typed + 6}" height="22" fill="{bg}" transform="translate({typed + 6},0)" '
+               f'style="animation:typing 4.8s steps({len(TAGLINE)},end) infinite"/>'
+               f'<g transform="translate({typed},0)" style="animation:typing 4.8s steps({len(TAGLINE)},end) infinite">'
+               f'<rect x="50" y="424" width="8" height="17" fill="{cream}" style="animation:blink .5s step-end infinite"/></g>')
+
+    css = "".join(frames) + sweep_css + (
+        "@keyframes runp{to{stroke-dashoffset:-100}}"
+        "@keyframes halo{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.24);opacity:0}}"
+        "@keyframes rise{from{transform:translateY(14px);opacity:0}}"
+        "@keyframes blink{50%{opacity:0}}"
+        f"@keyframes typing{{0%,4%{{transform:translateX(0)}}30%,90%{{transform:translateX({typed + 6}px)}}98%,100%{{transform:translateX(0)}}}}")
+    defs = (f'<clipPath id="card"><rect width="{W}" height="{H}" rx="24"/></clipPath>'
+            f'<radialGradient id="glow"><stop offset="0" stop-color="{cream}" stop-opacity=".2"/>'
+            f'<stop offset="1" stop-color="{cream}" stop-opacity="0"/></radialGradient>') + sweep_defs
+    inner = f'''<g clip-path="url(#card)">
+<rect width="{W}" height="{H}" fill="{bg}"/>
+<circle cx="{cx + 40}" cy="{cy - 70}" r="230" fill="url(#glow)" style="animation:drift 14s ease-in-out infinite"/>
+<rect x="44" y="22" width="240" height="34" rx="17" fill="none" stroke="{cream}" stroke-opacity=".2"/>
+<rect x="44" y="22" width="240" height="34" rx="17" pathLength="100" fill="none" stroke="{cream}" stroke-width="2" stroke-linecap="round" stroke-dasharray="18 32" style="animation:runp 4s linear infinite"/>
+<circle cx="66" cy="39" r="5" fill="{cream}"/>
+<circle cx="66" cy="39" r="5" fill="{cream}" class="ring" style="animation:ping 2.2s ease-out infinite"/>
+<text x="82" y="44" class="s" font-size="14" font-weight="600" fill="{cream}">{esc(STATUS)}</text>
+{name}
+{flourish}
+<g style="animation:rise .7s cubic-bezier(.22,1,.36,1) .2s backwards"><g fill="{cream}">{role}</g></g>
+<g style="animation:rise .7s cubic-bezier(.22,1,.36,1) .35s backwards"><g fill="{cream}" fill-opacity=".72">{school}</g></g>
+{sweep}
+{tagline}
+{behind}
 {face}
-<g class="ring" style="transform-origin:{cx}px {cy}px;transform-box:view-box;animation:spin 32s linear infinite">{chips}</g>
-<rect y="392" width="{W}" height="48" fill="{t["accent"]}"/>
-<g style="animation:slide 26s linear infinite">{marquee}</g>
-</g>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="24" fill="none" stroke="{t["line"]}"/>'''
+{orbit}
+</g>'''
     return svg(W, H, inner, t, f"{NAME_TOP.title()} {NAME_BOTTOM.title()}: {ROLE}. {TAGLINE}", css, defs)
 
 
@@ -262,54 +333,32 @@ def pill(label, w, t):
 
 
 def now(t):
+    line1 = f'<text x="64" y="42" class="s" font-size="16" font-weight="600">{esc(NOW_1)}</text>'
+    defs, sweep, css = shine("sweep", line1, 800, 28, HERO_GREY, 3.6, .8, 24, 64)
+    css += "@keyframes runp{to{stroke-dashoffset:-100}}@keyframes rise{from{transform:translateY(12px);opacity:0}}"
     inner = f'''<rect x=".5" y=".5" width="899" height="91" rx="18" fill="{t["card"]}" stroke="{t["line"]}"/>
+<rect x="1" y="1" width="898" height="90" rx="18" pathLength="100" fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="10 40" style="animation:runp 6s linear infinite"/>
 <circle cx="38" cy="46" r="6" fill="{t["accent"]}"/>
 <circle cx="38" cy="46" r="6" fill="{t["accent"]}" class="ring" style="animation:ping 2.2s ease-out infinite"/>
-<text x="64" y="42" class="s t" font-size="16" font-weight="600">{esc(NOW_1)}</text>
-<text x="64" y="66" class="s mu" font-size="14.5">{esc(NOW_2)}</text>'''
-    return svg(900, 92, inner, t, f"{NOW_1} {NOW_2}")
+<g style="animation:rise .7s ease-out backwards"><g class="t">{line1}</g>{sweep}</g>
+<text x="64" y="66" class="s mu" font-size="14.5" style="animation:rise .7s ease-out .25s backwards">{esc(NOW_2)}</text>'''
+    return svg(900, 92, inner, t, f"{NOW_1} {NOW_2}", css, defs)
 
 
 def section(title, meta, t):
-    inner = f'''<text x="0" y="36" class="h t" font-size="28">{esc(title)}</text>
-<text x="900" y="34" text-anchor="end" class="m mu" font-size="12.5">{esc(meta)}</text>
+    heading = f'<text x="0" y="36" class="h" font-size="28">{esc(title)}</text>'
+    defs, sweep, css = shine("sweep", heading, len(title) * 16, 44, HERO_GREY, 3, .4)
+    mw = len(meta) * 7.5  # monospace
+    css += ("@keyframes travel{50%{transform:translateX(836px)}}"
+            "@keyframes rise{from{transform:translateY(12px);opacity:0}}") + DANCE_CSS
+    inner = f'''<g style="animation:rise .7s ease-out backwards"><g class="t">{heading}</g>{sweep}</g>
+<circle cx="{900 - mw - 12:g}" cy="30" r="3.5" fill="{t["accent"]}"/>
+<circle cx="{900 - mw - 12:g}" cy="30" r="3.5" fill="{t["accent"]}" class="ring" style="animation:ping 2.2s ease-out infinite"/>
+<text x="900" y="34" text-anchor="end" textLength="{mw:g}" class="m mu" font-size="12.5">{esc(meta)}</text>
 <line x1="0" y1="52" x2="900" y2="52" stroke="{t["line"]}" stroke-width="1.5"/>
-<rect x="0" y="50" width="64" height="4" rx="2" fill="{t["accent"]}"/>
+<rect x="0" y="50" width="64" height="4" rx="2" fill="{t["accent"]}" style="animation:travel 4s cubic-bezier(.65,0,.35,1) infinite"/>
 {crayon(CRAYONS[len(title) % len(CRAYONS)], len(title) * 16 + 28, 26, .85, 30)}'''
-    return svg(900, 62, inner, t, title, DANCE_CSS)
-
-
-def project(p, t):
-    title, desc, stack_text, _url, _group = p
-    W, H = 392, 132
-    i = [x[0] for x in PROJECTS].index(title)
-    color = CRAYONS[i % len(CRAYONS)]
-    icon = readable(color, t["card"], t["text"])
-    d = "".join(f'<text x="88" y="{65 + n * 18}" class="s t" font-size="12.5">{esc(l)}</text>'
-                for n, l in enumerate(wrap(desc, 40, 2)))
-    inner = f'''<g clip-path="url(#cc)">
-<rect width="{W}" height="{H}" fill="{t["card"]}"/>
-<rect class="sheen" x="-130" y="-20" width="90" height="{H + 40}" fill="url(#sh)" style="animation-delay:{i * .55:.2f}s"/>
-</g>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>
-<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="17.5" pathLength="100" fill="none" stroke="{color}" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 34" style="animation:run 7s linear infinite"/>
-<circle cx="44" cy="62" r="29" fill="{color}" fill-opacity=".14" class="ring" style="animation:pulse 2.6s ease-in-out {i * .3:.2f}s infinite"/>
-<g class="dance" style="animation-delay:{i * -.35:.2f}s">{doodle(DOODLES.get(title, GLYPHS["star"]), icon, 24, 42, 40)}</g>
-<text x="88" y="38" class="h t" font-size="20">{esc(title)}</text>
-{d}
-<text x="88" y="109" class="m mu" font-size="11">{esc(stack_text)}</text>
-{squiggle(color, 24, 109, 40, i * .4)}
-{crayon(color, W - 30, 30, .8, 28, i * -.4)}'''
-    css = (DANCE_CSS + SCRIBBLE_CSS +
-           ".sheen{animation:sheen 5.5s ease-in-out infinite}"
-           "@keyframes sheen{0%{transform:translateX(0) skewX(-14deg)}55%,100%{transform:translateX(640px) skewX(-14deg)}}"
-           "@keyframes run{to{stroke-dashoffset:-100}}"
-           "@keyframes pulse{50%{transform:scale(1.16)}}")
-    defs = (f'<clipPath id="cc"><rect width="{W}" height="{H}" rx="19"/></clipPath>'
-            f'<linearGradient id="sh"><stop offset="0" stop-color="{color}" stop-opacity="0"/>'
-            f'<stop offset=".5" stop-color="{color}" stop-opacity=".16"/>'
-            f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient>')
-    return svg(W, H, inner, t, f"{title}: {desc} Stack: {stack_text}", css, defs)
+    return svg(900, 62, inner, t, title, css, defs)
 
 
 def tools(t):
@@ -365,16 +414,12 @@ def build_theme(name, t, photo):
     out = ASSETS / name
     out.mkdir(parents=True, exist_ok=True)
     files = {"hero": hero(t, photo), "now": now(t),
-             "s-selected": section("Selected work", "2 projects", t),
-             "s-extended": section("Extended builds", "4 projects", t),
              "s-tools": section("Tools I work with", f"{sum(len(i) for _, i in TOOL_GROUPS)} and counting", t),
              "s-analytics": section("GitHub analytics", "refreshes every 12 hours", t),
              "s-public": section("Building in public", "live contribution graph", t),
              "tools": tools(t), "cta": cta(t)}
     for label, _u, w in LINKS:
         files[f"l-{label.lower()}"] = pill(label, w, t)
-    for p in PROJECTS:
-        files[f"p-{p[0].lower().replace(' ', '-')}"] = project(p, t)
     for fname, content in files.items():
         (out / f"{fname}.svg").write_text(content, encoding="utf-8")
     for old in out.glob("*.svg"):  # drop panels that are no longer generated
@@ -393,12 +438,6 @@ def pic(name, alt, w, href=None):
 def build_readme():
     links = " ".join(pic(f"l-{l.lower()}", l, w, u) for l, u, w in LINKS)
 
-    def cards(projects):
-        imgs = [pic("p-" + p[0].lower().replace(" ", "-"), f"{p[0]}: {p[1]}", 392, p[3]) for p in projects]
-        return "\n".join(f'<p align="center">{imgs[i]} {imgs[i + 1]}</p>' for i in range(0, len(imgs), 2))
-
-    sel = [p for p in PROJECTS if p[4] == "Selected"]
-    ext = [p for p in PROJECTS if p[4] != "Selected"]
     hdr = lambda n, a: f'<p align="center">{pic(n, a, 900)}</p>'
     snake_base = f"https://raw.githubusercontent.com/{USER}/{USER}/output"
     tool_alt = "Tools I work with. " + " ".join(f"{g}: {', '.join(l for l, _ in i)}." for g, i in TOOL_GROUPS)
@@ -411,12 +450,6 @@ def build_readme():
 <p align="center">{pic("hero", f"{NAME_TOP.title()} {NAME_BOTTOM.title()}: {ROLE}. {TAGLINE}", 900, SITE)}</p>
 <p align="center">{links}</p>
 <p align="center">{pic("now", NOW_1 + " " + NOW_2, 900)}</p>
-
-{hdr("s-selected", "Selected work")}
-{cards(sel)}
-
-{hdr("s-extended", "Extended builds")}
-{cards(ext)}
 
 {hdr("s-tools", "Tools I work with")}
 <p align="center">{pic("tools", tool_alt, 900)}</p>
